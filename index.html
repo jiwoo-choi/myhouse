@@ -333,7 +333,7 @@
     #tools button { padding: 8px; } #tools i { margin: 0 2px; }
     #hud { top: auto; bottom: 62px; max-width: calc(100% - 16px); overflow: hidden; }
     #hud span { overflow: hidden; text-overflow: ellipsis; }
-    #catalog .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #catalog .grid { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); }
     #chips { display: flex; overflow-x: auto; } #chips button { flex: 0 0 58px; }
   }
 </style>
@@ -1218,7 +1218,7 @@ function showTour(i) {
   card.style.left = clampNum(x, 12, W - cw - 12) + 'px'; card.style.top = clampNum(y, 12, Math.max(12, H - ch - 12)) + 'px';
   card.querySelector('.next').focus({ preventScroll: true });
 }
-function startTour() { $('#helpPop').classList.add('off'); setMode('select'); tourList = TOUR.filter(t => t.intro || t.tab || t.need ? innerWidth > 860 : $(t.el).offsetWidth > 0); showTour(0); }
+function startTour() { $('#helpPop').classList.add('off'); setMode('select'); tourList = TOUR.filter(t => t.intro || t.tab || (t.need ? innerWidth > 860 : $(t.el).offsetWidth > 0)); showTour(0); }
 $('#bTour').onclick = startTour;
 window.addEventListener('resize', () => { if (tourAt >= 0) showTour(tourAt); });
 window.addEventListener('keydown', e => { // 안내가 떠 있는 동안은 다른 단축키를 막는다
