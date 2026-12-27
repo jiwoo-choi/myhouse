@@ -213,19 +213,17 @@
   #chips button:hover { background: var(--hover); }
   #chips button.on { background: var(--field); color: var(--ink); font-weight: 600; }
   /* 기획전 배너 */
-  #promo { display: flex; align-items: center; justify-content: space-between; width: calc(100% - 32px); margin: 0 16px; padding: 12px 10px 12px 16px; border-radius: 10px; background: radial-gradient(120% 160% at 90% 0%, #4d8fc0, #2b5f8c 45%, #1d3d5c); color: #fff; text-align: left; overflow: hidden; }
-  #promo:hover { filter: brightness(1.08); }
-  #promo .txt { display: grid; gap: 2px; }
-  #promo small { font-size: 11px; opacity: .75; }
-  #promo b { font-size: 14px; font-weight: 700; white-space: nowrap; }
-  #promo em { font-style: normal; font-size: 12px; margin-top: 4px; opacity: .9; }
-  #promo .pics { display: flex; }
-  #promo img { width: 58px; height: 58px; margin-left: -10px; }
+  #promos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 16px; }
+  .promo { position: relative; display: grid; gap: 1px; align-content: start; height: 92px; padding: 12px 14px; border-radius: 10px; color: #fff; text-align: left; overflow: hidden; }
+  .promo:hover { filter: brightness(1.08); }
+  .promo.mh { background: radial-gradient(120% 160% at 90% 0%, #4d8fc0, #2b5f8c 45%, #1d3d5c); } .promo.oh { background: radial-gradient(120% 160% at 90% 0%, #6fcbf2, #1c93cf 50%, #0c6ea6); }
+  .promo small { font-size: 11px; opacity: .85; } .promo b { font-size: 14px; font-weight: 700; } .promo em { font-style: normal; font-size: 12px; opacity: .95; margin-top: 8px; }
+  .promo img { position: absolute; right: 2px; bottom: -2px; width: 62px; height: 62px; }
   /* 기획전 화면: 전체 가구와 따로 열린다 */
   #promoHead { padding: 10px 16px 12px; }
   #promoBack { display: flex; align-items: center; gap: 3px; margin-left: -5px; padding: 5px 7px 5px 2px; font-size: 13px; color: #5c6573; } #promoBack:hover { background: var(--hover); color: var(--ink); }
   #promoHead h2 { margin: 10px 0 4px; font-size: 16px; font-weight: 700; letter-spacing: -.02em; } #promoHead p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--sub); word-break: keep-all; }
-  .inPromo #chips, .inPromo #promo, .inPromo #catalog h3 small { display: none; } .inPromo.one #catalog h3 { display: none; } .inPromo.one #catalog { padding-top: 14px; }
+  .inPromo #chips, .inPromo #promos, .inPromo #catalog h3 small { display: none; } .inPromo.one #catalog h3 { display: none; } .inPromo.one #catalog { padding-top: 14px; }
   .inPromo #promoSub { position: sticky; top: 0; z-index: 2; background: #fff; margin-top: 0; }
   #promoSub { display: flex; justify-content: space-between; margin: 10px 16px 0; border-bottom: 1px solid var(--line); }
   #promoSub button { padding: 8px 6px 9px; border-radius: 0; font-size: 13px; color: var(--sub); border-bottom: 2px solid transparent; margin-bottom: -1px; }
@@ -555,17 +553,14 @@
   <div id="paneAdd" class="pane">
     <div id="promoHead" class="off">
       <button id="promoBack"><svg viewBox="0 0 16 16"><path d="M10 3.500L5.500 8l4.500 4.500"/></svg>전체 가구로 돌아가기</button>
-      <h2>모던하우스 기획전</h2>
+      <h2 id="promoTitle"></h2>
       <p>가구를 놓은 뒤 속성에서 상품 페이지를 열 수 있어요. 치수는 대부분 어림값이니 사기 전에 확인하세요.</p>
     </div>
     <div id="lhead">
       <label class="f"><svg viewBox="0 0 16 16" style="color:var(--sub)"><circle cx="7" cy="7" r="4.500"/><path d="M10.500 10.500L14 14"/></svg><input type="text" id="q" placeholder="가구 찾기"></label>
       <div id="chips"></div>
     </div>
-    <button id="promo">
-      <span class="txt"><small>기획전</small><b>모던하우스 가구 <span id="promoN"></span>종</b><em>모아 보기 →</em></span>
-      <span class="pics"></span>
-    </button>
+    <div id="promos"></div>
     <div id="promoSub" class="off"></div>
     <div id="catalog"></div>
     <div id="noHit" class="off">찾는 가구가 없어요</div>
@@ -1552,6 +1547,250 @@ const CATALOG = [ // 종류, [이름, 가로, 세로, 높이, 색, 모양]
     ['소프트 와이드 서랍 W900', 900, 450, 800, '#f5f5f5', 'drawer', 0, '11910780'],
     ['클레어 수납장 W1190 크림', 1190, 400, 1200, '#f3eede', 'wardrobe', 0, '11919801'],
   ], '폭은 상품 이름 기준, 깊이·높이는 어림값', '모던하우스 기획전'],
+  ['오늘의집 · 침대', [
+    ['노르웨이숲 침대 프레임 매트리스 깔판 저상형 패밀리 받침대 미니싱글', 600, 2050, 300, '#efe9dc', 'bed', 0, '125056'],
+    ['DF동서가구 클라우드 LED 조명 3단 수납 침대', 1550, 2050, 450, '#efe9dc', 'bed', 0, '334052'],
+    ['삼익가구 레온 프리미엄 빅수납 호텔 침대', 1550, 2050, 450, '#efe9dc', 'bed', 0, '673573'],
+    ['삼익가구 레온 프리미엄 빅수납 호텔 침대(매트포함)', 1550, 2050, 450, '#efe9dc', 'bed', 0, '673574'],
+    ['베디스 포레 호텔식 LED 평상형 수납 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '1065288'],
+    ['잉글랜더 앙티브 템바보드 원목 수납 침대프레임', 1550, 2050, 450, '#d4b896', 'bed', 0, '1122797'],
+    ['layer 바른 수납 침대프레임, 무헤드/LED헤드', 1550, 2050, 450, '#efe9dc', 'bed', 0, '1243313'],
+    ['layer 두 배 더 깊어진 빅수납 슬라이딩 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '1302615'],
+    ['크라운퍼니쳐 노아 06 빅서랍 수납침대 프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '1786951'],
+    ['웰퍼니쳐 브레이 고무나무 무소음 평상형 침대 프레임', 1550, 2050, 450, '#d4b896', 'bed', 0, '1860300'],
+    ['바스포르 로우슬립 저상형 침대프레임', 1550, 2050, 300, '#efe9dc', 'bed', 0, '2093235'],
+    ['금성침대 스마트 메이트 편백 LED 수납 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '2163200'],
+    ['데일리리빙 드레스덴 조야패브릭 호텔식 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '2352818'],
+    ['layer 리파인 빅수납 호텔침대, 모던형/템바보드형', 1550, 2050, 450, '#efe9dc', 'bed', 0, '2518275'],
+    ['오트밀하우스 마가릿 LED 조명 정품 조야 패브릭 호텔침대', 1550, 2050, 450, '#efe9dc', 'bed', 0, '2948550'],
+    ['삼익가구 베리엘 LED조명 3단 서랍 수납 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '2993105'],
+    ['layer 페이브 패브릭 호텔 침대', 1550, 2050, 450, '#efe9dc', 'bed', 0, '3146345'],
+    ['플래지어 맥시멀 하이엔드 천연 가죽 침대 프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '3276106'],
+    ['크라운퍼니쳐 노엘 반자동 리프트업 통수납 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '3603649'],
+    ['에덴느 밀크롤 패브릭 침대 프레임 호텔식 신혼부부 더블 퀸', 1550, 2050, 450, '#efe9dc', 'bed', 0, '3723015'],
+    ['layer 두 배 더 깊어진 빅수납 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '3858646'],
+    ['웰퍼니쳐 클릭 led조명 빅서랍 수납침대프레임 (매트리스추가)', 1150, 2050, 450, '#efe9dc', 'bed', 0, '3964027'],
+    ['웰퍼니쳐 블록버스터 패브릭 침대프레임', 1550, 2050, 450, '#efe9dc', 'bed', 0, '3966921'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
+  ['오늘의집 · 소파', [
+    ['아이와비 카페 패브릭 2인 접이식 소파베드', 1600, 950, 850, '#efe9dc', 'sofa', 0, '48328'],
+    ['한샘 눕 리세 아쿠아텍스 소파 3인 4인 패브릭 소파', 2100, 950, 850, '#efe9dc', 'sofa', 0, '574524'],
+    ['시스디자인 바움 천연면피 가죽 3인용 소파 (스툴선택)', 2100, 950, 850, '#dccfb8', 'sofa', 0, '858889'],
+    ['상도가구 모니 패브릭 1인용 좌식소파 각도조절 등받이 좌식의자', 650, 700, 600, '#b3b3b3', 'sofa', 0, '974645'],
+    ['웰퍼니쳐 몬스터 3인용 아쿠아텍스 클린 패브릭 소파', 2100, 950, 850, '#efe9dc', 'sofa', 0, '1106433'],
+    ['웰퍼니쳐 몬스터 4인 아쿠아텍스 클린 패브릭 소파', 2700, 950, 850, '#efe9dc', 'sofa', 0, '1106436'],
+    ['한샘 눕 데일리 구스 아쿠아텍스 패브릭 모듈 3인 4인 소파', 2100, 950, 850, '#efe9dc', 'sofa', 0, '1502238'],
+    ['플래지어 올리브 도넛 360도 회전 1인용 디자인 부클 패브릭', 900, 950, 850, '#8a8f5c', 'sofa', 0, '1648222'],
+    ['우아미가구 메리 3/4/6인 무빙헤드레스트 가죽 소파 (스툴선택)', 2100, 950, 850, '#dccfb8', 'sofa', 0, '1992796'],
+    ['에싸 퍼스트 컴팩트 4인 스윙기능 리브 패브릭 소파', 2700, 950, 850, '#efe9dc', 'sofa', 0, '2226641'],
+    ['layer 리파인 스윙소파, 천연면피/이지케어가죽, 4인', 2700, 950, 850, '#dccfb8', 'sofa', 0, '2818162'],
+    ['이노센트 하늘 N1 아쿠아텍스 1.5인/2.5인/3.5인 와이드', 1900, 950, 850, '#efe9dc', 'sofa', 0, '2997239'],
+    ['이안가구 론디 2인 세트 패브릭 아쿠아텍스 소파', 1600, 950, 850, '#efe9dc', 'sofa', 0, '3108926'],
+    ['바스포르 나루 기능성 아쿠아 패브릭/가죽 2인 3인 소파', 1600, 950, 850, '#efe9dc', 'sofa', 0, '3215371'],
+    ['어반스튜디오 베어 3인 패브릭 모듈 압축 소파 소파베드', 2100, 950, 850, '#efe9dc', 'sofa', 0, '3288800'],
+    ['우아미가구 이네스 3/4/6인 스윙 가죽 소파 (스툴선택)', 2100, 950, 850, '#dccfb8', 'sofa', 0, '3314172'],
+    ['우아미가구 셀리아 3인 갤럭시 패브릭 홈바 소파', 2100, 950, 850, '#efe9dc', 'sofa', 0, '3314193'],
+    ['꼬모까사 마시멜로 아쿠아텍스 4인용 카우치형 모듈소파', 2700, 950, 850, '#dccfb8', 'sofa', 0, '3376611'],
+    ['수수가구 툰 가죽/패브릭 소파 1인용/2인용/3인용 블랙 인테리어', 2100, 950, 850, '#2c2c2c', 'sofa', 0, '3550603'],
+    ['모노그루브 아크 아쿠아텍스 패브릭 소파 2인용/3인용 모듈 소파', 1600, 950, 850, '#efe9dc', 'sofa', 0, '3559316'],
+    ['보니애가구 크루저 3인 4인용 리클라이너 3세대 슬라이딩모션 소파', 2100, 950, 850, '#dccfb8', 'sofa', 0, '3650246'],
+    ['layer 페이브 클라우드 천연가죽 소파, 3인/4인', 2100, 950, 850, '#dccfb8', 'sofa', 0, '3736091'],
+    ['우아미가구 마린 3.5인 아쿠아텍스 패브릭 소파', 2400, 950, 850, '#efe9dc', 'sofa', 0, '3876397'],
+    ['우드레이 컴포트 모션 제로휠 3세대 풀리클라이너 슬라이딩 가죽소파', 2100, 950, 850, '#dccfb8', 'sofa', 0, '4058465'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
+  ['오늘의집 · 테이블·책상', [
+    ['잉글랜더 댄디 LPM 리프트업 테이블 1200', 1200, 600, 430, '#d4b896', 'table', 0, '385740'],
+    ['데코라인 코넬 이지 코너형 1200/1400/1600 컴퓨터', 1200, 600, 730, '#f5f5f5', 'table', 0, '870275'],
+    ['오트밀하우스 몰리 템바보드 리프트업 테이블', 1000, 500, 430, '#d4b896', 'table', 0, '1111914'],
+    ['우드레이 블랑 좌식 접이식 상 거실테이블', 1000, 500, 350, '#d4b896', 'table', 0, '1148571'],
+    ['오트밀하우스 로지 원형 식탁 테이블', 800, 800, 750, '#f5f5f5', 'round', 0, '1241971'],
+    ['포블리스 미니 2인 식탁 세트 800', 800, 700, 750, '#f5f5f5', 'table', 0, '2380703'],
+    ['보루네오 하우스 마르체 데이즈 1200 타원형 템바보드 리프트업 소파', 1200, 600, 430, '#d4b896', 'table', 0, '2596392'],
+    ['상도가구 프로몬스터 컴퓨터책상 블랙/화이트 1인용 2인용', 1200, 600, 730, '#2c2c2c', 'table', 0, '2912702'],
+    ['한샘 위드 세라믹 4인 식탁 1400(의자미포함)', 1400, 800, 750, '#f5f5f5', 'table', 0, '2941076'],
+    ['모노그루브 듀어스 책상+책장 세트 1200~3200 학생 서재', 1200, 600, 730, '#f5f5f5', 'table', 0, '3058437'],
+    ['e스마트 리프 2인용 식탁 반원테이블', 800, 700, 750, '#f5f5f5', 'table', 0, '3158752'],
+    ['모노그루브 플랜디 1000/1200/1400 전면책상세트 학생 서재', 1000, 600, 730, '#f5f5f5', 'table', 0, '3270657'],
+    ['우드레이 자이언트 E0 튼튼한 4단 높이조절 집들이상', 1200, 600, 350, '#d4b896', 'table', 0, '3300210'],
+    ['락키홈즈 게이밍 컴퓨터 책상 1000 1200 1600', 1000, 600, 730, '#f5f5f5', 'table', 0, '3317042'],
+    ['플랫포인트 오유 테이블', 1200, 800, 750, '#f5f5f5', 'table', 0, '3385955'],
+    ['우아플레이스 와이드형 이동식 높이조절 소파 침대 사이드 테이블 800', 800, 400, 600, '#f5f5f5', 'side', 0, '3386310'],
+    ['디홈 모던 감성 사이드 수납 간이 테이블 틈새 미니 협탁 데코', 450, 400, 600, '#f5f5f5', 'side', 0, '3485808'],
+    ['모노그루브 라운디 1200/1400 코너형 컴퓨터 책상+책장 데스크', 1200, 600, 730, '#f5f5f5', 'table', 0, '3631668'],
+    ['브라보가구 버디 감성 사이드 수납 간이 테이블 틈새 미니 협탁 데코', 450, 400, 600, '#f5f5f5', 'side', 0, '3935118'],
+    ['삼익가구 아르딘 통세라믹 원목 4인용/6인용 식탁 테이블', 1600, 900, 750, '#d4b896', 'table', 0, '4001764'],
+    ['우드레이 델토 소리없는 포세린 세라믹 4/6인용 원형/타원형 식탁', 900, 900, 750, '#f5f5f5', 'round', 0, '4122046'],
+    ['우드레이 토브 세라믹 거실 소파 테이블 원형/타원형 좌식테이블', 850, 850, 350, '#f5f5f5', 'round', 0, '4163370'],
+    ['홈인홈 컬링 소음없는 포세린 세라믹식탁 1800/2000', 1800, 900, 750, '#f5f5f5', 'table', 0, '4171102'],
+    ['데일리리빙 룬 원형 포세린 세라믹 식탁 테이블', 1000, 1000, 750, '#f5f5f5', 'round', 0, '4173977'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
+  ['오늘의집 · 수납장·책장', [
+    ['홈인홈 메가 칸칸이 3단/4단/5단/6단 서랍장 800 1000', 800, 450, 800, '#f5f5f5', 'drawer', 0, '391303'],
+    ['DF동서가구 블록 속서랍 광폭 속 깊은 대용량 서랍장', 800, 450, 1200, '#f5f5f5', 'drawer', 0, '491309'],
+    ['에코트렌드 오브제 주방 전자 렌지대 수납장 다이 선반 800', 800, 350, 900, '#f5f5f5', 'shelf', 0, '1325388'],
+    ['layer 리파인 모듈 선반 수납장, 도어형', 800, 400, 900, '#f5f5f5', 'wardrobe', 0, '2237720'],
+    ['이안가구 윈스턴 450 템바보드 거실 소파 침실 협탁', 450, 400, 500, '#f5f5f5', 'side', 0, '2460511'],
+    ['layer 리파인 모듈 선반 수납장, 서랍형, 800/1200', 800, 450, 900, '#f5f5f5', 'drawer', 0, '2840770'],
+    ['이안가구 아르스 모네 500 미드센추리 거실 침실 서랍장 협탁', 500, 400, 500, '#f5f5f5', 'side', 0, '2896711'],
+    ['골든스트릿 맥시멈마카롱 E0 600 800 속깊은 2단/3단/4단', 600, 450, 800, '#f5f5f5', 'drawer', 0, '3031892'],
+    ['에이비퍼니쳐 피트 미드센츄리 빈티지 캐비넷 서랍장 수납장 2단 3단', 800, 450, 800, '#f5f5f5', 'drawer', 0, '3124062'],
+    ['리샘 에이미 E0국내 1200 2/3단 책장서랍장 시스템 선반', 1200, 350, 800, '#f5f5f5', 'shelf', 0, '3188798'],
+    ['웰퍼니쳐 수플레 오픈 협탁', 450, 400, 500, '#f5f5f5', 'side', 0, '3203278'],
+    ['이안가구 세렌티 400/600/800/1200 미드센츄리 모듈', 800, 450, 900, '#f5f5f5', 'drawer', 0, '3288309'],
+    ['이노센트 E0 블링 크롬 미드센츄리 600/800 3단 서랍장', 600, 450, 800, '#c4c8cc', 'drawer', 0, '3364601'],
+    ['가구의정석 모라 템바 와이드3단/5단 3칸/6칸 서랍장', 800, 450, 800, '#f5f5f5', 'drawer', 0, '3366050'],
+    ['베스트리빙 모토 레트로 캐비닛 서랍장 수납장 싱글/더블', 800, 450, 900, '#f5f5f5', 'drawer', 0, '3416498'],
+    ['모노그루브 메이블 800/1200 수납장 키높은 높은 다용도 선반장', 800, 350, 900, '#f5f5f5', 'shelf', 0, '3459255'],
+    ['이안가구 아르스 로지 미드센추리 3단 서랍장', 800, 450, 800, '#f5f5f5', 'drawer', 0, '3462221'],
+    ['레브루 E0 견고한 23T 루아 드레스룸 시스템 행거', 800, 450, 900, '#f5f5f5', 'drawer', 0, '3550308'],
+    ['가구의정석 토리 와이드 3단/5단 서랍장 800/1000/1200', 800, 450, 800, '#f5f5f5', 'drawer', 0, '3550577'],
+    ['가구의정석 로라 와이드 3단 3칸/6칸 서랍 수납장 800/1200', 800, 450, 800, '#f5f5f5', 'drawer', 0, '3791243'],
+    ['스페이스룸 루미 국내E0 양면 2단 책장 800/1600 매거진랙', 800, 350, 600, '#f5f5f5', 'shelf', 0, '3791371'],
+    ['나무뜰 노르딕 원목 슬라이딩 높은 거실 서랍 수납장', 800, 400, 900, '#d4b896', 'wardrobe', 0, '4002645'],
+    ['DF동서가구 월든 모듈형 LPM 속 깊은 광폭 수납장 서랍장 600', 600, 450, 900, '#f5f5f5', 'drawer', 0, '4035150'],
+    ['마켓비 MKB 캐비넷 가로양문 TV스탠드 1150590', 1150, 400, 450, '#f5f5f5', 'tv', 0, '12489'],
+    ['삼익가구 익스텐션 확장형 거실장 4종 택1', 1800, 400, 450, '#f5f5f5', 'tv', 0, '66172'],
+    ['한샘 클린트 모던 거실장 120cm 서랍형', 1200, 400, 450, '#f5f5f5', 'tv', 0, '208577'],
+    ['지벤 노르마니 LED 익스텐션 모던 거실장', 1800, 400, 450, '#f5f5f5', 'tv', 0, '346800'],
+    ['스피드랙 TV 거실장 사이즈 선택', 1800, 400, 450, '#f5f5f5', 'tv', 0, '452627'],
+    ['바로방가구 그레이스 북유럽 1500 1단 오픈 서랍 tv 선반', 1500, 400, 450, '#b3b3b3', 'tv', 0, '456620'],
+    ['셀레스타 루나2 1200 도어 TV거실장 원룸 티비다이', 1200, 400, 450, '#f5f5f5', 'tv', 0, '490440'],
+    ['마루이 마브로 원목 1800/2000 거실장', 1800, 400, 450, '#d4b896', 'tv', 0, '627170'],
+    ['한샘 클린트 어반 180cm 거실장_다릿발형', 1800, 400, 450, '#f5f5f5', 'tv', 0, '668204'],
+    ['그린우드 셀렉 거실장 티비다이 TV장식장', 1500, 400, 450, '#f5f5f5', 'tv', 0, '1037098'],
+    ['오트밀하우스 잭슨 LED 조명 확장형 거실장 2000-2300', 2000, 400, 450, '#f5f5f5', 'tv', 0, '1095953'],
+    ['그린우드 프레디 LED/일반/확장형 템바보드 높은거실장티비다이', 2000, 400, 650, '#f5f5f5', 'tv', 0, '1115480'],
+    ['블레스가구 미니 티비다이 원룸 TV거실장 서랍형 1000', 1000, 400, 450, '#f5f5f5', 'tv', 0, '1234854'],
+    ['이안가구 밀라노 2100 거실장 강화유리선반 3D 템바 슬라이딩', 2100, 400, 650, '#f5f5f5', 'tv', 0, '2217916'],
+    ['이안가구 윈스턴 1800 수납 높은거실장 티비장 tv선반', 1800, 400, 650, '#f5f5f5', 'tv', 0, '2460509'],
+    ['보루네오 하우스 마르체 올리 티비다이 템바보드 수납장 티비다이 거실장', 2000, 400, 450, '#f5f5f5', 'tv', 0, '2723137'],
+    ['이안가구 델루나 LED 수납 높은 거실장 tv선반 E0등급', 1800, 400, 650, '#f5f5f5', 'tv', 0, '2850320'],
+    ['이안가구 아르스 모네 1800 미드센추리 수납 높은 거실장 티비장', 1800, 400, 650, '#f5f5f5', 'tv', 0, '2896709'],
+    ['이안가구 아르스 모네 6칸 미드센추리 1200 높은거실장 서랍장', 1200, 400, 650, '#f5f5f5', 'tv', 0, '2961044'],
+    ['이안가구 아르스 폴트 800 미드센추리 높은 도어 수납장', 800, 400, 800, '#f5f5f5', 'wardrobe', 0, '2961045'],
+    ['메종루아 릴리 화이트 템바보드 세라믹 TV다이 거실장 2800', 2800, 400, 450, '#f5f5f5', 'tv', 0, '2986384'],
+    ['이안가구 세렌티 모듈 2000 완제품 미드센츄리 높은거실장 수납', 2000, 400, 650, '#f5f5f5', 'tv', 0, '3296133'],
+    ['잉글랜더 몰리 400 7단 틈새 서랍장', 400, 400, 1200, '#f5f5f5', 'drawer', 0, '240508'],
+    ['아이리스코리아 감성우드 책장 거실 책꽂이 LP장 낮은 틈새 수납장 1단', 800, 300, 1200, '#d4b896', 'shelf', 0, '314751'],
+    ['상도가구 제련공단 진열장 블랙 인테리어 거실 장식장 수납장 선반', 800, 300, 1100, '#2c2c2c', 'shelf', 0, '316140'],
+    ['상도가구 우디스 장식장 진열장 위스키 위스키장 술장 술장식장 홈바', 800, 300, 1100, '#f5f5f5', 'shelf', 0, '316320'],
+    ['상도가구 제련공단 철제 책장 책꽂이 거실책장 서재책장 북선반', 800, 300, 1100, '#2c2c2c', 'shelf', 0, '316323'],
+    ['온월가구 컬렉터 낮은형 3단 슬라이딩 만화책장', 800, 300, 1100, '#f5f5f5', 'shelf', 0, '321090'],
+    ['아씨방가구 바턴 36T 1200 5단 책장 / 책꽂이', 1200, 300, 1800, '#f5f5f5', 'shelf', 0, '363774'],
+    ['한샘 샘 책장 5단 120cm 시공', 1200, 300, 1800, '#f5f5f5', 'shelf', 0, '467682'],
+    ['양지가구 공간박스4단 책장 오픈형 책꽂이 진열대 다용도 수납선반', 400, 300, 1400, '#f5f5f5', 'shelf', 0, '469963'],
+    ['홈인홈 에디터의 서재 원목 베이직 오픈 책장 1100 1단~5단', 1100, 300, 1800, '#d4b896', 'shelf', 0, '998269'],
+    ['한샘 샘 책장 5단 120cm 수납형 시공', 1200, 300, 1800, '#f5f5f5', 'shelf', 0, '1052337'],
+    ['홈인홈 에디터의 서재 원목 베이직 오픈 책장 1400 1단~5단', 1400, 300, 1800, '#d4b896', 'shelf', 0, '1124759'],
+    ['한샘 샘 어린이책장 2단 200cm 시공', 2000, 300, 800, '#f5f5f5', 'shelf', 0, '1148609'],
+    ['나인홈 라인 스탠드 북선반 스탠딩 북타워 철제 선반', 400, 300, 1200, '#2c2c2c', 'shelf', 0, '2056598'],
+    ['이노센트 크리미 감성 그룸 5단 600/800/1200 책장', 600, 300, 1800, '#efe9dc', 'shelf', 0, '2839700'],
+    ['머지스토어 밀리 속깊은 낮은책장 2단책장', 800, 300, 800, '#f5f5f5', 'shelf', 0, '3282328'],
+    ['비아베네또 360도 회전하는 미드센추리 원형 회전 책장 틈새 코너', 450, 450, 1200, '#f5f5f5', 'shelf', 0, '3376280'],
+    ['그린우드 오브리 E0등급 완제품 3단 4단 회전책장', 450, 450, 1100, '#f5f5f5', 'shelf', 0, '3393936'],
+    ['리엔까사 맞춤 커스텀 루베오 5단 책장', 800, 300, 1800, '#f5f5f5', 'shelf', 0, '3710986'],
+    ['더레인 알리아 장식장 수납장 사이드보드', 800, 300, 1200, '#f5f5f5', 'shelf', 0, '3780871'],
+    ['웰퍼니쳐 미누 바퀴달린 이동식 고정식 회전 책장 수납 책꽂이', 450, 450, 1400, '#f5f5f5', 'shelf', 0, '3914161'],
+    ['이안가구 플로엔 루프 미드센츄리 600 비정형 장식장 수납장', 600, 300, 1200, '#f5f5f5', 'shelf', 0, '3939011'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
+  ['오늘의집 · 의자', [
+    ['일루일루 미니 타이탄 컴퓨터 게이밍의자 사무용 학생용 리클라이너', 620, 620, 1150, '#3c3f44', 'chair', 0, '120974'],
+    ['체어스코 에르고 바른 자세교정 컴퓨터의자 사무용 사무실 학생 공부', 620, 620, 1150, '#3c3f44', 'chair', 0, '419509'],
+    ['다니카 뮤즈 편한 팔걸이 컴퓨터 메쉬 사무용 책상 의자', 620, 620, 1150, '#3c3f44', 'chair', 0, '444838'],
+    ['폴인퍼니 듀이 식탁 의자 플라스틱 카페 디자인의자', 470, 520, 800, '#f5f5f5', 'chair', 0, '1067318'],
+    ['인블루가구 하모니 부클레 원형 수납 스툴 패브릭 다용도 화장대 의자', 380, 380, 450, '#efe9dc', 'round', 0, '1186075'],
+    ['플래지어 톰 하이백 기능성 가죽 1인용 빈백 소파', 800, 850, 850, '#efe9dc', 'sofa', 0, '1721273'],
+    ['린백토리 포커스 LTY100S 학생 바퀴없는 허리 편한 공부 책상', 620, 620, 1150, '#3c3f44', 'chair', 0, '2397506'],
+    ['프리메이드 인테리어 화장대의자 카페 식탁 등받이 스툴 패브릭 의자', 470, 520, 800, '#f5f5f5', 'chair', 0, '2430555'],
+    ['듀오백 오늘의집X듀오백 MD콜라보 스퀘어 라이트 메쉬 사무용의자', 620, 620, 1150, '#3c3f44', 'chair', 0, '2564549'],
+    ['룸앤홈 클로버 패브릭 스툴 부클레 카페 화장대 간이 보조 의자', 380, 380, 450, '#efe9dc', 'round', 0, '2817736'],
+    ['비애노 베어허그 리클라이너 컴퓨터 책상 의자', 620, 620, 1150, '#3c3f44', 'chair', 0, '2870908'],
+    ['에이비퍼니쳐 아넬 라운지 높이조절 회전 가죽 홈 오피스 서재 책상', 620, 620, 1150, '#3c3f44', 'chair', 0, '2891672'],
+    ['에이비퍼니쳐 듀블 이지클린 패브릭 회전 소파 안락의자(스툴 추가)', 800, 850, 850, '#efe9dc', 'sofa', 0, '2936179'],
+    ['에르먼 S50 책상의자 사무용 사무실 학생 허리편한 메쉬', 620, 620, 1150, '#3c3f44', 'chair', 0, '3049213'],
+    ['폴인퍼니 아르카 식탁의자 테이블 의자 편한 디자인', 470, 520, 800, '#f5f5f5', 'chair', 0, '3087017'],
+    ['지엠퍼니처 밀라 디자인 패브릭 1인용 소파 회전 카페 안락의자', 800, 850, 850, '#efe9dc', 'sofa', 0, '3127541'],
+    ['우드띠어리 아크 스툴 인테리어 디자인 화장대 의자', 380, 380, 450, '#efe9dc', 'round', 0, '3185826'],
+    ['디자인제이 BUBBLY 미드센츄리 착석감 좋은 책상 의자', 620, 620, 1150, '#3c3f44', 'chair', 0, '3313724'],
+    ['홈인홈 안즈키친 패브릭 / 가죽 체어 2p', 470, 520, 800, '#f5f5f5', 'chair', 0, '3412246'],
+    ['홈하모니 피노 E0국내 벤치의자 800/1200 카페 현관벤치', 800, 380, 450, '#f5f5f5', 'table', 0, '3451574'],
+    ['베스트리빙 커브 미드센츄리 모던 일체형 인테리어 카페 식탁 의자', 470, 520, 800, '#f5f5f5', 'chair', 0, '3666710'],
+    ['버터하우스 누아 1인용 360도 회전 안락 수유의자 아이보리', 800, 850, 850, '#efe9dc', 'sofa', 0, '3802663'],
+    ['베스트리빙 플레이 인테리어 보조 협탁 수납 스툴 의자', 380, 380, 450, '#efe9dc', 'round', 0, '3874502'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
+  ['오늘의집 · 옷장·행거', [
+    ['키모 라운드 스탠드 옷걸이 수납 행거 선반형', 1200, 450, 1700, '#c4c8cc', 'hanger', 0, '305150'],
+    ['키모 드레스룸 수납 서랍 행거 800', 800, 450, 1900, '#c4c8cc', 'hanger', 0, '305949'],
+    ['왕자행거 왕자 네오스페이스', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '306333'],
+    ['포더홈 이든 철제 행거형 시스템 드레스룸 옷장', 1200, 450, 1900, '#2c2c2c', 'hanger', 0, '324597'],
+    ['MF매직하우스 윈도우 커버옷장 드레스룸 옷장 행거 2단 트리플', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '328635'],
+    ['레이디가구 이안빅 1200/1600 옷장 슬라이딩 수납장', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '346955'],
+    ['동서가구 팬타 포스코 철제 드레스룸 시스템 옷장 서랍 행거', 800, 450, 1900, '#2c2c2c', 'hanger', 0, '361750'],
+    ['까사마루 멀티 시스템행거 스탠드행거 롱코트 롱패딩 바지 행거', 1200, 450, 1700, '#c4c8cc', 'hanger', 0, '517819'],
+    ['스피드랙 홈던트하우스 드레스룸 무볼트 조립식 철제 시스템 행거', 1200, 450, 1900, '#2c2c2c', 'hanger', 0, '518192'],
+    ['바스포르 스탠다드 터치 빅수납 옷장 800~1600set', 800, 600, 2000, '#f5f5f5', 'wardrobe', 0, '1970385'],
+    ['layer 바른 시스템 슬라이딩 옷장, 1200~2400', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '2004298'],
+    ['비아베네또 철제 옷방 옷가게 행거 이동식 스탠드 매장용 무볼트', 1200, 450, 1700, '#2c2c2c', 'hanger', 0, '2011042'],
+    ['키모 이동식 수납 트롤리 행거 2단 600', 600, 450, 1900, '#c4c8cc', 'hanger', 0, '2211641'],
+    ['layer 바른 시스템 키큰 옷장, 400~3200', 800, 600, 2000, '#f5f5f5', 'wardrobe', 0, '2472954'],
+    ['상도가구 그로잉 드레스룸 코너 행거 ㄱ자 시스템행거 2단 실버', 1200, 450, 1900, '#c4c8cc', 'hanger', 0, '2675123'],
+    ['MF매직하우스 무볼트 드레스룸 조립식 싱글 2단 행거', 1200, 450, 1900, '#c4c8cc', 'hanger', 0, '3033801'],
+    ['레이디가구 빈트 수납 시스템 터치/베이직 옷장 붙박이장 800', 800, 600, 2000, '#f5f5f5', 'wardrobe', 0, '3215125'],
+    ['심플먼트 알렉사 타스카 스틸프레임 모듈 선반 드레스룸 행거', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '3314520'],
+    ['레이디가구 프리핏 E0 맞춤형 키큰 슬라이딩 댐핑 옷장', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '3504715'],
+    ['layer 페이브 시스템 옷장, 멀티수납형, 800~4200', 800, 600, 2000, '#f5f5f5', 'wardrobe', 0, '3538968'],
+    ['layer 페이브 시스템 옷장, 커스터마이징형', 1200, 600, 2000, '#f5f5f5', 'wardrobe', 0, '3553458'],
+    ['상일리베가구 모디 슬라이딩 옷장 E0등급 저소음댐핌도어', 1200, 600, 2000, '#c4c8cc', 'wardrobe', 0, '3746395'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
+  ['오늘의집 · 화장대·거울', [
+    ['베스트리빙 애슐리 엔틱 고무나무 원목 타원형 전신거울', 500, 350, 1650, '#d4b896', 'rmirror', 0, '22282'],
+    ['리샘 쇠테리어거울 우드거울 블랙거울 대형전신거울', 500, 350, 1650, '#d4b896', 'mirror', 0, '48753'],
+    ['삼익가구 멜로우 초대형 비산 파손 방지 와이드 안전 전신거울', 500, 350, 1650, '#d4b896', 'mirror', 0, '347935'],
+    ['채우리 일루미네이트 전신거울 300/400/600', 300, 350, 1650, '#d4b896', 'mirror', 0, '356235'],
+    ['퍼니츠 글램 B 직팔각 벽걸이 화장대 거울', 450, 40, 600, '#f5f5f5', 'mirror', 1000, '587927'],
+    ['우드레이 시그니쳐 거치형 전신거울', 500, 350, 1650, '#d4b896', 'mirror', 0, '744052'],
+    ['오트밀하우스 엘리 라운드 아치형 수납 전신거울 400', 400, 350, 1650, '#d4b896', 'arch', 0, '1030260'],
+    ['오트밀하우스 엘리 아치형 라운드 스탠드 전신거울 400/600', 400, 350, 1650, '#d4b896', 'arch', 0, '1030323'],
+    ['어그리어블리 노프레임 비정형 웨이브 전신거울 A-4 + 원목/실버', 500, 350, 1650, '#d4b896', 'mirror', 0, '1335073'],
+    ['오트밀하우스 엘리 라운드 와이드 수납 전신 거울 600', 600, 350, 1650, '#d4b896', 'mirror', 0, '1576400'],
+    ['프리메이드 노프레임 비정형 플로우 스탠드 전신거울 현관 대형 미용실', 500, 350, 1650, '#d4b896', 'mirror', 0, '2437052'],
+    ['미드센추리모던 미드센추리 페이트 아치형 스탠드/거치대 전신거울', 600, 350, 1650, '#d4b896', 'arch', 0, '2456112'],
+    ['선우글라스 부착식거울 붙이는거울 부착용거울 전신 노프레임 미러', 300, 40, 1200, '#f5f5f5', 'mirror', 250, '2464946'],
+    ['우드레이 어반 아치형 노프레임 전신거울 3/4/5/6/7/800', 500, 350, 1650, '#d4b896', 'arch', 0, '2961039'],
+    ['어썸프레임 led 조명거울 라운드 사각벽거울 터치형', 450, 40, 600, '#f5f5f5', 'mirror', 1000, '3055345'],
+    ['비알프렌드 크렘 벽걸이 스탠드 부클레 전신거울 대형 1600', 500, 350, 1600, '#efe9dc', 'mirror', 0, '3381800'],
+    ['플랫포인트 아르덴 미러 거울 L', 600, 40, 800, '#f5f5f5', 'rmirror', 1000, '3385961'],
+    ['플랫포인트 아르덴 미러 거울 M', 450, 40, 600, '#f5f5f5', 'rmirror', 1000, '3385963'],
+    ['이르봄 스퀘어 LED 화장 조명거울 무선충전 M13', 300, 130, 400, '#f5f5f5', 'rmirror', 0, '3524877'],
+    ['비알프렌드 웨스티 거울 특대형 비정형 벽걸이형 인테리어 전신거울', 500, 40, 1500, '#f5f5f5', 'mirror', 250, '3602010'],
+    ['layer 리파인 전신거울, 수납형, 400/600', 400, 350, 1650, '#d4b896', 'mirror', 0, '3615707'],
+    ['INNERNEST LED 화장대 거울 타원형 탁상 화장대조명 비정형', 300, 130, 400, '#f5f5f5', 'rmirror', 0, '3886522'],
+    ['우드레이 파츠 이동식 스틸 전신거울', 400, 350, 1650, '#d4b896', 'mirror', 0, '3964141'],
+    ['홈퍼니 미니 좌식 서랍둘 화장대', 700, 350, 900, '#f5f5f5', 'vanity', 0, '152591'],
+    ['이안가구 레시 800 콘솔 서랍형 폭조절 확장형 화장대 세트 거울', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '922852'],
+    ['올쏘퍼니처 하임 원목 와이드 사각/원형 거울 수납 콘솔 화장대', 800, 400, 1350, '#7a5a44', 'vanity', 0, '1603819'],
+    ['삼익가구 무브 뷰로 화장대 + 6단 와이드 서랍장', 1000, 450, 1350, '#f5f5f5', 'vanity', 0, '1653480'],
+    ['오트밀하우스 루디 LED조명 콘솔 화장대', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '1678233'],
+    ['비에스디자인 코튼2 템바보드 수납 화장대 1000 (거울포함)', 1000, 400, 1350, '#f5f5f5', 'vanity', 0, '1880593'],
+    ['이안가구 레시 템바보드 2단 서랍 수납 확장 거울 화장대', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '1897269'],
+    ['사사가구 루니아 전신거울 틈새 수납 도어형 화장대 400', 400, 400, 1500, '#f5f5f5', 'vanity', 0, '2232392'],
+    ['바스포르 레이어 600 서랍 파우더장 수납 선반 화장대', 600, 400, 1350, '#f5f5f5', 'vanity', 0, '3023322'],
+    ['리빙힙 슬릭 미드센츄리 모던 콘솔 수납 화장대 600 800', 600, 400, 1350, '#f5f5f5', 'vanity', 0, '3088392'],
+    ['이안가구 프롬 확장형 수납 화장대 800 3단 / 1200 6단', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '3095270'],
+    ['이안가구 아르스 로지 미드센추리 4서랍 화장대', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '3462216'],
+    ['올쏘퍼니처 크리미 틈새 서랍 수납 콘솔 미니 슬림 화장대 600', 600, 400, 1350, '#efe9dc', 'vanity', 0, '3473521'],
+    ['모디카 르엔 틈새 화장대 400 스툴 일체형 화이트', 400, 400, 1500, '#f5f5f5', 'vanity', 0, '3605866'],
+    ['바스포르 소이 부드러운 슬라이딩 레일 전신거울 수납 화장대 미니', 450, 400, 1500, '#f5f5f5', 'vanity', 0, '3619986'],
+    ['layer 페이브 플레인 3단 화장대', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '3752130'],
+    ['파로마 토니 거울 수납 좌식화장대', 700, 350, 900, '#2c2c2c', 'vanity', 0, '3791873'],
+    ['버터하우스 오르올 원형 거울 수납 화장대 크림아이보리 1000', 1000, 400, 1350, '#efe9dc', 'vanity', 0, '3802540'],
+    ['레이디가구 플로우 E0 틈새 수납 미니 전신거울 화장대 3type', 450, 400, 1500, '#f5f5f5', 'vanity', 0, '3950305'],
+    ['데일리리빙 론다 전신거울 틈새 수납 화장대', 450, 400, 1500, '#f5f5f5', 'vanity', 0, '4010301'],
+    ['DF동서가구 월든 모듈 확장형 수납 거울 화장대/수납장 600 800', 600, 400, 1350, '#f5f5f5', 'vanity', 0, '4035156'],
+    ['레브루 국내E0 루아 수납 거울 화장대', 600, 400, 1350, '#f5f5f5', 'vanity', 0, '4062531'],
+    ['쉬어 모노 블랙/화이트 LED 거울 수납 화장대 서랍장', 1000, 400, 1350, '#2c2c2c', 'vanity', 0, '4077690'],
+    ['가구의정석 토리 화장대 확장형 콘솔 수납화장대 800/1200', 800, 400, 1350, '#f5f5f5', 'vanity', 0, '4111681'],
+  ], '폭은 상품 이름 기준, 나머지는 어림값', '오늘의집 기획전'],
   ['소품', [
     ['러그', 2000, 1400, 15, '#e3d3cc', 'rug'], ['큰 러그', 2400, 1700, 15, '#d9ddd2', 'rug'],
     ['화분', 450, 450, 1300, '#7fa37a', 'plant'], ['스탠드 조명', 350, 350, 1600, '#f3ead8', 'lamp'],
@@ -2130,7 +2369,7 @@ function renderSel(id, s) {
   const tips = tipsFor(s), ul = $('#sFeng'); ul.textContent = ''; $('#sFengSec').classList.toggle('off', !tips.length);
   for (const t of tips) { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }
   const ok = /^https?:\/\//.test(s.url || ''), a = $('#sOpen'); a.classList.toggle('off', !ok); if (ok) a.href = s.url; else a.removeAttribute('href');
-  a.textContent = /mhmall\.co\.kr/.test(s.url || '') ? '모던하우스에서 보기 ↗' : '열기 ↗';
+  a.textContent = /mhmall\.co\.kr/.test(s.url || '') ? '모던하우스에서 보기 ↗' : /ohou\.se/.test(s.url || '') ? '오늘의집에서 보기 ↗' : '열기 ↗';
 }
 
 // 배치한 가구 목록: 누르면 그 가구가 선택된다
@@ -2264,22 +2503,26 @@ const plain = t => t.toLowerCase().replace(/\s+/g, '');
 const findKey = t => plain(t + ALIAS.filter(a => a[0].test(t)).map(a => ' ' + a[1]).join(''));
 const GROUP = { '식탁·테이블': '식탁', '옷장·수납': '수납', '책장': '수납', 'TV·거실장': '수납', '화장대·거울': '화장대', '주방 가전': '주방', '생활 가전': '가전', 'TV·컴퓨터': '가전' };
 const EMOJI = { '전체': '🏠', '침대': '🛏️', '소파': '🛋️', '책상': '💻', '식탁': '🍽️', '의자': '🪑', '수납': '📚', '화장대': '🪞', '주방': '🍳', '가전': '📺', '욕실': '🛁', '소품': '🪴' };
-const PROMO = '모던하우스 기획전';
+const PROMOS = { // 기획전: 배너, 상품 주소, 메뉴에 쓰는 짧은 이름
+  '모던하우스 기획전': { brand: '모던하우스', cls: 'mh', link: 'https://www.mhmall.co.kr/shop/shopdetail.html?branduid=', pic: [1000, 850, 800, '#b9814f', 'sofa'], short: { '서랍·수납·선반': '수납' } },
+  '오늘의집 기획전': { brand: '오늘의집', cls: 'oh', link: 'https://store.ohou.se/goods/', pic: [800, 850, 850, '#efe9dc', 'sofa'], short: { '테이블·책상': '테이블', '수납장·책장': '수납', '옷장·행거': '옷장', '화장대·거울': '화장대' } },
+};
+const subName = t => t.replace(/^(기획전|오늘의집) · /, '');
 let chipType = '전체', promoSub = '전체';
 function filterCatalog() {
   const q = $('#q').value.trim(); let total = 0;
   for (const grid of document.querySelectorAll('#catalog .grid')) {
-    let any = false; const promo = grid.dataset.type === PROMO;
+    let any = false; const promo = grid.dataset.type in PROMOS;
     // 기획전 상품은 배너를 눌렀을 때와 검색할 때만 보인다 (기본 목록이 길어지지 않게)
-    const typeOk = chipType === PROMO ? promo && (promoSub === '전체' || promoSub === grid.dataset.sub) : chipType === '전체' ? !promo || !!q : chipType === grid.dataset.type;
+    const typeOk = chipType in PROMOS ? chipType === grid.dataset.type && (promoSub === '전체' || promoSub === grid.dataset.sub) : chipType === '전체' ? !promo || !!q : chipType === grid.dataset.type;
     for (const b of grid.children) { const hit = typeOk && (!q || findKey(b.dataset.name).includes(plain(q))); b.style.display = hit ? '' : 'none'; any ||= hit; }
     grid.style.display = grid.previousElementSibling.style.display = any ? '' : 'none'; if (any) total++;
   }
-  const inPromo = chipType === PROMO;
+  const inPromo = chipType in PROMOS;
   $('#paneAdd').classList.toggle('inPromo', inPromo); $('#paneAdd').classList.toggle('one', inPromo && promoSub !== '전체');
-  $('#promo').classList.toggle('off', !(chipType === '전체' && !q)); $('#promoHead').classList.toggle('off', !inPromo);
+  $('#promoTitle').textContent = inPromo ? chipType : ''; $('#promos').classList.toggle('off', !(chipType === '전체' && !q)); $('#promoHead').classList.toggle('off', !inPromo);
   $('#q').placeholder = inPromo ? '기획전에서 찾기' : '가구 찾기';
-  for (const h of document.querySelectorAll('#catalog h3')) h.firstChild.textContent = inPromo ? h.dataset.t.replace('기획전 · ', '') : h.dataset.t;
+  for (const h of document.querySelectorAll('#catalog h3')) h.firstChild.textContent = inPromo ? subName(h.dataset.t) : h.dataset.t.replace('기획전 · ', '모던하우스 · ');
   $('#promoSub').classList.toggle('off', !inPromo);
   for (const c of $('#promoSub').children) c.classList.toggle('on', c.dataset.t === promoSub);
   $('#customSec').classList.toggle('off', inPromo);
@@ -2295,27 +2538,31 @@ const thumbQueue = [];
 for (const [title, list, note, chip] of CATALOG) {
   const h3 = document.createElement('h3'); h3.textContent = title; h3.dataset.t = title; $('#catalog').appendChild(h3);
   if (note) { const sm = document.createElement('small'); sm.textContent = ' · ' + note; h3.appendChild(sm); }
-  const grid = document.createElement('div'); grid.className = 'grid'; grid.dataset.type = chip || GROUP[title] || title; grid.dataset.sub = title.replace('기획전 · ', ''); $('#catalog').appendChild(grid);
+  const grid = document.createElement('div'); grid.className = 'grid'; grid.dataset.type = chip || GROUP[title] || title; grid.dataset.sub = subName(title); $('#catalog').appendChild(grid);
   for (const [name, w, d, h, color, kind, e, uid] of list) {
     const b = document.createElement('button');
     b.innerHTML = `<img alt=""><b>${name}</b><small>${w}×${d}</small>`;
     b.dataset.name = name; b.title = `${name} · ${w}×${d}×${h}mm`;
-    b.onclick = () => { addItem(name, w, d, h, color, kind, e, uid && 'https://www.mhmall.co.kr/shop/shopdetail.html?branduid=' + uid); toast(`화면 가운데에 놓았어요: ${name}`); };
+    b.onclick = () => { addItem(name, w, d, h, color, kind, e, uid && PROMOS[chip].link + uid); toast(`화면 가운데에 놓았어요: ${name}`); };
     grid.appendChild(b);
     thumbQueue.push([b.firstChild, { name: '', w, d, h, color, kind }]);
   }
 }
 // 기획전 배너
-const promoCats = CATALOG.filter(c => c[3] === PROMO);
-$('#promoN').textContent = promoCats.reduce((n, c) => n + c[1].length, 0);
-const openPromo = on => { chipType = on ? PROMO : '전체'; promoSub = '전체'; $('#q').value = ''; filterCatalog(); $('#paneAdd').scrollTop = 0; };
-$('#promo').onclick = () => openPromo(true); $('#promoBack').onclick = () => openPromo(false);
-for (const t of ['전체', ...promoCats.map(c => c[0].replace('기획전 · ', ''))]) {
-  const b = document.createElement('button'); b.dataset.t = t; b.textContent = { '서랍·수납·선반': '수납' }[t] || t.replace('가구', ''); b.onclick = () => { promoSub = t; filterCatalog(); $('#paneAdd').scrollTop = Math.min($('#paneAdd').scrollTop, $('#promoHead').offsetHeight + $('#lhead').offsetHeight); }; $('#promoSub').appendChild(b);
+function openPromo(key) { // key가 없으면 전체 가구로 돌아간다
+  chipType = key || '전체'; promoSub = '전체'; $('#q').value = ''; $('#promoSub').textContent = '';
+  if (key) for (const t of ['전체', ...CATALOG.filter(c => c[3] === key).map(c => subName(c[0]))]) {
+    const b = document.createElement('button'); b.dataset.t = t; b.textContent = PROMOS[key].short[t] || t.replace('가구', '');
+    b.onclick = () => { promoSub = t; filterCatalog(); $('#paneAdd').scrollTop = Math.min($('#paneAdd').scrollTop, $('#promoHead').offsetHeight + $('#lhead').offsetHeight); };
+    $('#promoSub').appendChild(b);
+  }
+  filterCatalog(); $('#paneAdd').scrollTop = 0;
 }
-for (const it of [['', 1000, 850, 800, '#b9814f', 'sofa'], ['', 900, 900, 750, '#f5f5f5', 'round']]) {
-  const im = document.createElement('img'); im.alt = ''; $('#promo .pics').appendChild(im);
-  thumbQueue.unshift([im, { name: '', w: it[1], d: it[2], h: it[3], color: it[4], kind: it[5] }]);
+$('#promoBack').onclick = () => openPromo();
+for (const key in PROMOS) {
+  const p = PROMOS[key], n = CATALOG.filter(c => c[3] === key).reduce((a, c) => a + c[1].length, 0), b = document.createElement('button');
+  b.className = 'promo ' + p.cls; b.innerHTML = `<small>기획전</small><b>${p.brand}</b><em>${n}종 보기 →</em><img alt="">`; b.onclick = () => openPromo(key); $('#promos').appendChild(b);
+  const [w, d, h, color, kind] = p.pic; thumbQueue.unshift([b.lastChild, { name: '', w, d, h, color, kind }]);
 }
 $('#q').oninput = filterCatalog; filterCatalog();
 
