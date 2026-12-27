@@ -764,20 +764,20 @@ function buildFloor() {
   flatText('주방·식당', 5150, 3300, 1500);
   flatText('3.22 × 2.66m', 5150, 3630, 1150, '#8a8a8a');
   flatText('3.82 × 2.92m', 5230, 7830, 1150, '#8a8a8a');
-  // 주방 조리대: 왼쪽 벽을 따라 일자. 벽 끝까지 이어지고, 도면의 꺾인 부분은 실제로 없다
+  // 주방 조리대: 왼쪽 벽을 따라 일자. 발코니 바깥쪽 끝까지 이어진다. 도면의 꺾인 부분은 실제로 없고, 반대쪽 끝 900mm는 냉장고 자리다
   const kbox = (x0, y0, x1, y1, bottom, h, color) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, y1 - y0), mat(color));
     m.position.set((x0 + x1) / 2, bottom + h / 2, (y0 + y1) / 2); m.castShadow = m.receiveShadow = true; scene.add(m);
   };
-  kbox(3275, 2060, 3875, 4610, 0, 850, '#f4f2ee');   // 벽 쪽 하부장
-  kbox(3275, 2060, 3895, 4610, 850, 30, '#8f8a84');  // 상판
+  kbox(3275, 560, 3875, 3690, 0, 850, '#f4f2ee');   // 벽 쪽 하부장
+  kbox(3275, 560, 3895, 3690, 850, 30, '#8f8a84');  // 상판
   kbox(3350, 2350, 3800, 2850, 880, 8, '#2a2a2c');   // 가스레인지
   for (const [bx, by] of [[3470, 2480], [3680, 2480], [3470, 2720], [3680, 2720]]) {
     const b = new THREE.Mesh(new THREE.CylinderGeometry(70, 70, 10, 24), mat('#55575a')); b.position.set(bx, 892, by); scene.add(b);
   }
-  kbox(3400, 3250, 3780, 3800, 880, 6, '#c9ced1');   // 개수대
-  kbox(3330, 3500, 3370, 3550, 880, 220, '#a9adb0');
-  kbox(3330, 3505, 3520, 3545, 1080, 30, '#a9adb0');
+  kbox(3400, 3060, 3780, 3600, 880, 6, '#c9ced1');   // 개수대
+  kbox(3330, 3305, 3370, 3355, 880, 220, '#a9adb0');
+  kbox(3330, 3310, 3520, 3350, 1080, 30, '#a9adb0');
   // 방위 표시: 집 둘레에 동서남북
   for (const [az, t, col] of [[0, '북', '#d0463b'], [90, '동', '#8a8a8a'], [180, '남', '#8a8a8a'], [270, '서', '#8a8a8a']]) {
     const v = azDir(az); flatText(t, CENTER.x + v.x * 8600, CENTER.z + v.z * 8600, 2600, col);
@@ -847,9 +847,10 @@ function buildWalls() {
       const ps = [s, ...stops.filter(c => c > s + 20 && c < e - 20).sort((a, b) => a - b), e];
       return ps.slice(1).map((v, k) => [ps[k], v]);
     });
-    for (const [s, e] of parts) {
+    for (const [s0, e] of parts) {
+      const s = seg.axis === 'h' && seg.c === 2005 && s0 === 3220 ? 3960 : s0; // 조리대가 발코니로 이어지는 자리는 비운다
       const len = e - s; if (len < 20) continue;
-      const key = `${seg.axis}:${seg.c}:${s}:${e}`, removed = !!gone[key];
+      const key = `${seg.axis}:${seg.c}:${s0}:${e}`, removed = !!gone[key];
       if (!removed) wallBoxes.push(seg.axis === 'h' ? rectCorners((s + e) / 2, seg.c, (e - s) / 2, 35, 0) : rectCorners(seg.c, (s + e) / 2, 35, (e - s) / 2, 0));
       if (removed && !wallEdit) continue;
       const m = new THREE.Mesh(seg.axis === 'h' ? new THREE.BoxGeometry(len + (removed ? -T : T), wallH, T) : new THREE.BoxGeometry(T, wallH, len + (removed ? -T : T)),
@@ -1539,6 +1540,7 @@ const CATALOG = [ // 종류, [이름, 가로, 세로, 높이, 색, 모양]
   ]],
 ];
 // 도면에 그려진 욕실 설비와 현관 신발장. 처음 한 번만 넣고, 그 뒤로는 다른 가구처럼 옮기거나 지울 수 있다
+const FRIDGE = { name: '냉장고', w: 900, d: 900, h: 1800, color: '#e1e4e8', kind: 'fridge', r: 270, x: 3730, y: 4155 };
 const FIXTURES = {
   'fx-tub':     { name: '욕조', w: 1680, d: 700, h: 550, color: '#ffffff', kind: 'tub', r: 0, x: 7350, y: 2950 },
   'fx-sink-r':  { name: '세면대', w: 500, d: 450, h: 850, color: '#f5f5f5', kind: 'sink', r: 90, x: 7980, y: 3550 },
@@ -2358,10 +2360,10 @@ async function connect() {
         root.seeded['fix-bath-l'] = true;
         for (const k of ['fx-wc-l', 'fx-sink-l']) { const t = root.items[k]; if (t) { t.x = FIXTURES[k].x; t.y = FIXTURES[k].y; t.r = FIXTURES[k].r; } }
       }
-      // 조리대 자리에 놓았던 냉장고를 한 번만 치운다. 사용자가 옮긴 냉장고는 그대로 둔다
-      if (!root.seeded['rm-fridge']) {
-        root.seeded['rm-fridge'] = true; const f = root.items['fx-fridge'];
-        if (f && f.x === 3730 && f.y === 4155) delete root.items['fx-fridge'];
+      // 냉장고 자리: 냉장고가 하나도 없을 때만 한 번 놓는다
+      if (!root.seeded['fridge-spot']) {
+        root.seeded['fridge-spot'] = true; const now = JSON.parse(root.items.toJSON ? root.items.toJSON() : JSON.stringify(root.items));
+        if (!Object.values(now).some(i => i.kind === 'fridge')) root.items['fx-fridge'] = { ...FRIDGE };
       }
       // 잘못 넣었던 왼쪽 욕실 샤워부스를 한 번만 치운다
       if (!root.seeded['rm-shower-l']) { root.seeded['rm-shower-l'] = true; if (root.items['fx-shower-l']) delete root.items['fx-shower-l']; }
@@ -2380,7 +2382,7 @@ async function connect() {
     try { added = JSON.parse(localStorage.getItem(LOCAL_KEY + '-added') || '{}') || {}; } catch (e) { added = {}; }
     let seeded = {}; try { seeded = JSON.parse(localStorage.getItem(LOCAL_KEY + '-seeded') || '{}') || {}; } catch (e) {}
     for (const k in FIXTURES) if (!seeded[k]) { seeded[k] = true; items[k] = { ...FIXTURES[k] }; }
-    delete items['fx-shower-l']; if (items['fx-fridge']?.x === 3730 && items['fx-fridge'].y === 4155) delete items['fx-fridge'];
+    delete items['fx-shower-l']; if (!seeded['fridge-spot']) { seeded['fridge-spot'] = true; if (!Object.values(items).some(i => i.kind === 'fridge')) items['fx-fridge'] = { ...FRIDGE }; localStorage.setItem(LOCAL_KEY + '-seeded', JSON.stringify(seeded)); }
     localStorage.setItem(LOCAL_KEY + '-seeded', JSON.stringify(seeded)); saveLocal();
     buildWalls();
     render();
