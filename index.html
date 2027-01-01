@@ -166,7 +166,10 @@
   #sunCard.docked .now { margin: 10px 0 4px; } #sunCard.docked .now b { font-size: 14px; font-weight: 600; letter-spacing: 0; }
   #sunCard.docked p { border: 0; padding: 0; margin-top: 14px; } #sunCard p { color: #4e5968; }
   #feng .sec { border: 0; padding-bottom: 6px; }
-  #feng #bAuto { background: var(--field); color: #4e5968; font-weight: 600; }
+  /* 점검: 채운 버튼은 '수정하기' 하나뿐. 상태는 글자로, 전체 정리는 테두리 버튼으로 낮춘다 */
+  #feng .btns #bAuto { background: #fff; box-shadow: inset 0 0 0 1px #d1d6db; color: #4e5968; font-weight: 500; } #feng .btns #bAuto:active { background: var(--field); }
+  #feng.docked .sec.tips { margin-top: 18px; padding-top: 20px; border-top: 8px solid #f2f4f6; } /* 점검과 읽을거리는 굵은 띠로 나눈다 */
+  #tipChecks { margin-bottom: 14px; }
   #feng.docked { position: static; width: auto; padding: 18px 0 0; } #feng.docked .ttl { height: 30px; padding-bottom: 0; } #feng.docked .ttl u { display: none; }
   #feng.docked #paneTips { max-height: none; overflow: visible; border: 0; border-radius: 0; }
   /* 풍수지리: 접으면 이름과 고칠 개수만 남는다 */
@@ -286,15 +289,16 @@
   .iss summary b { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--ink); }
   .iss summary p { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 400; color: var(--sub); }
   .iss .fix { flex: none; height: 26px; padding: 0 10px; border-radius: 8px; background: var(--accent-soft); color: #1b64da; font-size: 12px; font-weight: 600; } .phone .iss .fix { height: 36px; padding: 0 12px; font-size: 13px; }
-  .iss .check { padding: 4px 8px 12px; }
+  .iss .check { gap: 2px; padding: 0 8px 10px 30px; } .iss .callout { display: block; padding: 0; background: none; } .iss .callout svg, .iss .callout em { display: none; } .iss .callout p { margin-top: 2px; }
+  .iss .check .btns button { flex: none; height: 36px !important; padding: 0; background: none; color: #1b64da; font-size: 14px; font-weight: 500; } .iss .check .btns { justify-content: flex-start; }
 
 
   .btns button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   .btns button.primary:hover { background: #1b64da; }
   .btns a { flex: 1; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: var(--accent-soft); color: #1b64da; font-weight: 500; text-decoration: none; }
   .btns a:hover { background: #d6e9ff; }
-  .sum { margin: 0 0 10px; font-size: 13px; font-weight: 600; padding: 8px 10px; border-radius: 8px; }
-  .sum { background: var(--field); color: #4e5968; font-weight: 500; } .sum::before { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 7px 1px 0; border-radius: 50%; background: #03b26c; } .sum.bad::before { background: var(--danger); }
+  .sum { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--ink); word-break: keep-all; } .sum::before { content: ''; flex: none; width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; background: #03b26c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.300l2.700 2.700L13 6.500' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .phone .sum { font-size: 15px; }
   #layers button.bad b::after { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--danger); margin-left: 6px; vertical-align: middle; }
   .bare { padding-bottom: 6px; }
   details { border-radius: 8px; margin: 0 -8px; } details:hover:not([open]) { background: var(--field); }
@@ -387,7 +391,7 @@
   .phone #selCard { display: block; left: 10px; right: 10px; bottom: 10px; max-width: 460px; margin: 0 auto; padding: 4px 4px 0; z-index: 3; }
   #selCard .who { display: flex; align-items: center; height: 42px; padding-left: 10px; gap: 8px; } #selCard .who span { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
   #selCard .who b { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #selCard .who small { flex: none; color: var(--sub); font-size: 12px; }
-  #scIssue { display: flex; align-items: center; gap: 8px; margin: 0 8px 8px; padding: 2px 2px 2px 12px; border-radius: 12px; background: #f2f4f6; } #scIssue.off { display: none; } #scWhy { flex: 1; min-width: 0; height: 36px; padding: 0; text-align: left; font-size: 13px; font-weight: 500; color: #4e5968; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #scFix { flex: none; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; color: #f04452; }
+  #scIssue { display: flex; align-items: center; gap: 8px; margin: 0 8px 8px; padding: 2px 2px 2px 12px; border-radius: 12px; background: #f2f4f6; } #scIssue.off { display: none; } #scWhy { flex: 1; min-width: 0; height: 36px; padding: 0; text-align: left; font-size: 13px; font-weight: 500; color: #4e5968; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #scFix { flex: none; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; color: #1b64da; }
   #scClose { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: var(--sub); } #scClose svg { width: 18px; height: 18px; }
   /* 위계: ① 옮기기·돌리기만 큰 버튼 ② 설정·복제·삭제는 맨 아래에 작게. 화살표는 놓인 자리가 곧 움직이는 방향이다 */
   #selCard .ctl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 2px 8px 0; } #selCard .ctl button { display: flex; align-items: center; justify-content: center; gap: 5px; height: 46px; padding: 0; border-radius: 12px; background: var(--field); color: var(--ink); font-size: 14px; font-weight: 600; } #selCard .ctl button:active { background: #e5e8eb; } #selCard .ctl svg { width: 20px; height: 20px; pointer-events: none; } #selCard .ctl .rot svg { width: 17px; height: 17px; }
@@ -1165,7 +1169,7 @@ function flyTo(to) { // 지금 시점에서 부드럽게 옮겨 간다
   };
   step();
 }
-let orbSway = 0; const ORB_SMALL = 46;
+let orbSway = 0; const ORB_SMALL = 41;
 function orbProject(v) { // 세계 방향 → 구 위의 화면 좌표와 앞뒤
   const { theta, phi: p } = camSph(), t = theta + orbSway, R = phone() ? ORB_SMALL : 44, c = ORB / 2;
   const x = v.x * Math.cos(t) - v.z * Math.sin(t);
@@ -1195,10 +1199,10 @@ function drawOrb() {
   ring(u => V(Math.cos(u), 0, Math.sin(u)), small ? '#ffffff' : '#3182f6', small ? 4 : 1.6);
   const top = orbProject(V(0, 1, 0));
   if (!small) g.fillStyle = '#3182f6'; g.beginPath(); if (!small) g.arc(top.x, top.y, 4.5, 0, 7); g.fill();
-  const big = phone(); g.font = `600 ${big ? 24 : 11}px -apple-system, "Apple SD Gothic Neo", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const big = phone(); g.font = `600 ${big ? 21 : 11}px -apple-system, "Apple SD Gothic Neo", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
   for (const m of ORB_MARKS.filter(m => !small || m.t === '북').sort((a, b) => orbProject(a.v).z - orbProject(b.v).z)) {
     const q = orbProject(m.v); g.globalAlpha = q.z > -0.05 ? 1 : 0.4;
-    g.fillStyle = m.t === '북' ? '#f04452' : '#fff'; g.beginPath(); g.arc(q.x, q.y, big ? 19 : 9, 0, 7); g.fill();
+    g.fillStyle = m.t === '북' ? '#f04452' : '#fff'; g.beginPath(); g.arc(q.x, q.y, big ? 16 : 9, 0, 7); g.fill();
     g.strokeStyle = m.t === '북' ? '#f04452' : '#cfd6de'; g.lineWidth = 1; g.stroke();
     g.fillStyle = m.t === '북' ? '#fff' : '#444'; g.fillText(m.t, q.x, q.y + 0.5);
   }
