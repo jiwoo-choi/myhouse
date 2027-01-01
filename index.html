@@ -202,10 +202,16 @@
   #swatches button:hover { transform: scale(1.1); } #swatches button.on { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent); }
   .keys { display: grid; grid-template-columns: auto 1fr; gap: 7px 10px; color: var(--sub); font-size: 12px; align-items: center; }
   kbd { font: inherit; font-size: 11px; background: var(--field); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--ink); white-space: nowrap; }
-  .empty { color: var(--sub); font-size: 13px; padding: 16px; border-bottom: 1px solid var(--line); word-break: keep-all; }
+  .empty { color: var(--sub); font-size: 13px; padding: 16px 16px 4px; word-break: keep-all; }
   .empty svg { width: 28px; height: 28px; stroke-width: 1.3; margin-bottom: 8px; }
   .empty b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 2px; }
 
+  /* 고른 가구: 목록은 그대로 두고 시트 아래에 얇은 바로 크기를 보여 준 뒤 놓는다 */
+  #pick { display: none; } .phone #pick:not(.off) { display: flex; align-items: center; gap: 12px; flex: none; order: 9; padding: 10px 14px 10px 16px; border-top: 1px solid var(--line); background: #fff; animation: pickUp .18s ease-out; } @keyframes pickUp { from { transform: translateY(16px); opacity: 0; } }
+  #pkImg { flex: none; width: 48px; height: 48px; border-radius: 10px; background: var(--field); } #pick > div { flex: 1; min-width: 0; }
+  #pkName { display: block; font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #pkSize { font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; } #pkLink { display: inline-block; margin-left: 8px; padding: 6px 0; font-size: 13px; color: #0b6fc2; text-decoration: none; white-space: nowrap; }
+  #pkAdd { flex: none; height: 46px; padding: 0 16px; border-radius: 12px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; } #pkAdd:active { filter: brightness(.94); }
+  .phone #catalog .grid button.picked img { box-shadow: 0 0 0 2px var(--accent); } .phone #catalog .grid button.picked b { color: #0b6fc2; }
   /* 가구 추가 */
   #lhead { padding: 12px 16px 10px; } .inPromo #lhead { padding-top: 0; }
   #chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2px; margin-top: 8px; }
@@ -255,8 +261,8 @@
   #layers button { display: flex; width: calc(100% + 16px); margin: 0 -8px; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; text-align: left; }
   #layers button:hover { background: var(--hover); }
   #layers button.on { background: var(--accent-soft); color: #0b6fc2; }
-  #layers i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.1); flex: none; }
-  #layers b { font-weight: 400; color: #444c59; flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  #layers img { width: 36px; height: 36px; border-radius: 8px; background: var(--field); flex: none; } #layers span { flex: 1; min-width: 0; display: grid; gap: 1px; } #layers em { font-style: normal; font-size: 12px; color: var(--sub); }
+  #layers b { font-weight: 500; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   #layers small { color: var(--sub); font-size: 11px; font-variant-numeric: tabular-nums; }
   #layers p { color: var(--sub); margin: 0; font-size: 12px; }
   #tools button:disabled { opacity: .35; cursor: default; background: none; }
@@ -357,14 +363,14 @@
   .phone .pane { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
   /* 화면 위 단추 */
   /* 시점: 확대·축소와 지구본을 폭이 같은 막대 하나로. 지구본은 끌면 집이 돌고, 누르면 시점 버튼이 옆에 나온다. 가구 카드가 뜨면 그 위로 비킨다 */
-  .phone #remote { top: auto; left: auto; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + var(--lift, 0px)); width: 48px; display: flex; flex-direction: column; align-items: center; padding: 0 0 4px; border-radius: 24px; box-shadow: 0 1px 6px rgba(23,32,51,.12); transition: bottom .2s; }
+  .phone #remote { top: auto; left: auto; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + var(--lift, 0px)); width: 50px; display: flex; flex-direction: column; align-items: center; padding: 0 0 3px; border-radius: 25px; box-shadow: 0 1px 6px rgba(23,32,51,.12); transition: bottom .2s; }
   .phone #remote > :not(.views):not(#orb):not(#orbZoom), .phone #remote .views { display: none; }
-  .phone #orbZoom { order: 1; display: block; } #orbZoom button { display: grid; place-items: center; width: 48px; height: 44px; padding: 0; border-radius: 24px; color: var(--ink); } #orbZoom button:active { background: var(--field); } #orbZoom svg { width: 18px; height: 18px; stroke-width: 1.5; }
-  .phone #orb { order: 2; width: 44px; height: 44px; margin: 0; border-radius: 50%; }
+  .phone #orbZoom { order: 1; display: block; } #orbZoom button { display: grid; place-items: center; width: 50px; height: 44px; padding: 0; border-radius: 24px; color: var(--ink); } #orbZoom button:active { background: var(--field); } #orbZoom svg { width: 18px; height: 18px; stroke-width: 1.5; }
+  .phone #orb { order: 2; width: 46px; height: 46px; margin: 0; border-radius: 50%; transition: transform .12s; } .phone #orb:active { transform: scale(1.12); }
   .phone #remote.open .views:not(.views + .views) { position: absolute; right: calc(100% + 8px); bottom: 0; display: flex; gap: 0; margin: 0; padding: 0 6px; border-radius: 24px; background: #fff; box-shadow: 0 1px 6px rgba(23,32,51,.12); }
   .phone #vLock { display: flex; }
   .phone #remote .views button { flex: none; display: grid; justify-items: center; align-content: center; gap: 2px; width: 50px; height: 50px; padding: 0; border-radius: 14px; background: none; font-size: 11px; font-weight: 500; color: #444c59; } .phone #remote .views svg { width: 20px; height: 20px; stroke-width: 1.4; }
-  .phone #remote .views button:active { background: var(--field); } .phone #remote .views button.on { background: var(--accent-soft); color: #0b6fc2; }
+  .phone #remote .views button:active { background: var(--field); }
   #scPad.diag svg { transform: rotate(45deg); }
   .phone #hud { top: auto; bottom: 10px; left: 10px; right: 10px; transform: none; padding: 12px 12px 12px 16px; border-radius: 14px; font-size: 14px; white-space: normal; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; word-break: keep-all; }
   .phone #hud button { grid-area: 1 / 2 / 3 / 3; align-self: center; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--accent); color: #fff; }
@@ -411,7 +417,7 @@
   .phone .r.hue { order: 1; } .phone .r.pile { order: 2; } .phone #posMore { order: 3; display: flex; justify-content: space-between; align-items: center; height: 44px; margin: -6px 0; padding: 0; font-size: 14px; font-weight: 600; } .phone .r.pos { order: 4; margin-top: -12px; } .phone .r.pos > span { display: none; }
   #posMore svg { transition: transform .15s; } #posMore.on svg { transform: rotate(180deg); } .phone #posMore:not(.on) + .r.pos { display: none; }
   .phone .btns button, .phone .btns a { height: 46px; border-radius: 12px; font-size: 15px; } .phone .sec h2 a { padding: 8px 0; font-size: 14px; }
-  .phone #layers button { min-height: 46px; padding: 0 10px; font-size: 15px; } .phone #layers i { width: 16px; height: 16px; } .phone #layers small, .phone #layers p { font-size: 13px; } .phone .empty { font-size: 14px; }
+  .phone #layers button { min-height: 56px; gap: 12px; padding: 0 10px; font-size: 15px; } .phone #layers img { width: 44px; height: 44px; border-radius: 10px; } .phone #layers em { font-size: 13px; } .phone #layers small, .phone #layers p { font-size: 13px; } .phone .empty { font-size: 14px; }
   .phone .dockBtn, .phone .grip { display: none !important; } .phone #homeIntro { padding-top: 0; font-size: 14px; } .phone .mute { font-size: 13px; }
   .phone .rng { height: 40px; touch-action: none; } .phone .rng::-webkit-slider-runnable-track { height: 6px; } .phone .rng::-moz-range-track { height: 6px; } .phone .rng::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; } .phone .rng::-moz-range-thumb { width: 24px; height: 24px; }
   .phone .scale { font-size: 12px; } .phone #sunCard.docked p, .phone .tips li, .phone .callout { font-size: 14px; } .phone #sunCard.docked .now b { font-size: 17px; }
@@ -453,7 +459,7 @@
       <div class="keys only-phone" style="grid-template-columns:auto 1fr">
         <kbd>가구 누르기</kbd><span>고르기. 회전·복제·삭제 버튼이 떠요</span>
         <kbd>격자 이동</kbd><span>화살표로 조금씩 옮기거나, 벽 끝까지 한 번에 붙이기</span>
-        <kbd>터치 잠금</kbd><span>설정에서 끄면 가구를 손가락으로 끌어 옮길 수 있어요</span>
+        <kbd>가구 터치 잠금</kbd><span>설정에서 끄면 가구를 손가락으로 끌어 옮길 수 있어요</span>
         <kbd>빈 곳 끌기</kbd><span>보는 방향 바꾸기. "위에서 보기"일 때는 화면 옮기기</span>
         <kbd>지구본</kbd><span>끌어서 집 돌리기. 누르면 돌리기·위에서·처음으로 버튼이 나와요</span>
         <kbd>두 손가락</kbd><span>벌리면 가까이, 모으면 멀리. 같이 끌면 화면 옮기기</span>
@@ -613,7 +619,7 @@
 
   <div id="viewMenu" class="float off">
     <div class="sheetTop only-phone"><i></i><b>설정</b><button aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-    <button id="vLock" class="sw only-phone"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.500"/><path d="M5 7V5a3 3 0 016 0v2"/></svg><span><b>터치 잠금</b><small>손가락에 스쳐도 가구가 움직이지 않아요</small></span><u></u></button>
+    <button id="vLock" class="sw only-phone"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.500"/><path d="M5 7V5a3 3 0 016 0v2"/></svg><span><b>가구 터치 잠금</b><small>손가락에 스쳐도 가구가 움직이지 않아요</small></span><u></u></button>
     <button id="vWall" class="sw"><svg viewBox="0 0 16 16"><path d="M3 13V3h10v10M3 8h10M8 3v5M5.500 8v5M10.500 8v5"/></svg><span><b>높은 벽 보기</b><small>벽을 실제 높이로 세워요</small></span><u></u></button>
     <button id="vPeople" class="sw"><svg viewBox="0 0 16 16"><circle cx="8" cy="3.500" r="1.800"/><path d="M8 5.500v4.500M5 7.500h6M8 10l-2 4M8 10l2 4"/></svg><span><b>사람 돌아다니기</b><small>163·180cm 두 사람이 걸어 다녀요</small></span><u></u></button>
     <button id="vLabels" class="sw on"><svg viewBox="0 0 16 16"><path d="M2.500 3.500h6l5 5-4.500 4.500-5-5z"/><circle cx="5.500" cy="6.500" r=".800"/></svg><span><b>이름표</b><small>가구 위에 이름을 띄워요</small></span><u></u></button>
@@ -669,6 +675,10 @@
     <button data-tab="home">채광·풍수<em id="homeN" class="off"></em></button>
   </div>
 
+  <div id="pick" class="off">
+    <img id="pkImg" alt=""><div><b id="pkName"></b><small id="pkSize"></small><a id="pkLink" target="_blank" rel="noopener">상품 보기 ↗</a></div>
+    <button id="pkAdd">집에 놓기</button>
+  </div>
   <div id="paneAdd" class="pane">
     <div id="promoHead" class="off">
       <button id="promoBack"><svg viewBox="0 0 16 16"><path d="M10 3.500L5.500 8l4.500 4.500"/></svg>전체 가구로 돌아가기</button>
@@ -747,7 +757,7 @@
   <button data-go="prop"><svg viewBox="0 0 16 16"><path d="M3 7.500V5a2 2 0 012-2h6a2 2 0 012 2v2.500"/><path d="M1.500 8.500a1.300 1.300 0 012.600 0V10h7.800V8.500a1.300 1.300 0 012.600 0V12.500h-13zM3.500 12.500V14M12.500 12.500V14"/></svg>가구 설정</button>
   <button data-go="home"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.800"/><path d="M8 1.500v1.300M8 13.200v1.300M1.500 8h1.300M13.200 8h1.300M3.400 3.400l.900.900M11.700 11.700l.900.900M12.600 3.400l-.900.900M4.300 11.700l-.900.900"/></svg>채광·풍수<em id="navN" class="off"></em></button>
   <button data-go="wall"><svg viewBox="0 0 16 16"><path d="M2 3.500h12v9H2zM2 8h12M6 3.500V8M10 8v4.500"/></svg>벽</button>
-  <button data-go="view"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.100"/><path d="M8 1.600l1 1.900 2.100-.500 .400 2.100 2.100.500-.700 2 1.500 1.500-1.700 1.300.300 2.100-2.100.100-.800 2L8 13.600l-1.900 1-.800-2-2.100-.100.300-2.100L1.600 9.100l1.500-1.500-.700-2 2.100-.500.400-2.100L7 3.500z"/></svg>설정</button>
+  <button data-go="view"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2"/><path stroke-linejoin="round" d="M6.40 3.37L6.65 1.64L9.35 1.64L9.60 3.37L11.21 4.30L12.83 3.65L14.18 5.99L12.81 7.07L12.81 8.93L14.18 10.01L12.83 12.35L11.21 11.70L9.60 12.63L9.35 14.36L6.65 14.36L6.40 12.63L4.79 11.70L3.17 12.35L1.82 10.01L3.19 8.93L3.19 7.07L1.82 5.99L3.17 3.65L4.79 4.30z"/></svg>설정</button>
 </nav>
 
 <script type="module">
@@ -1102,9 +1112,7 @@ function applyCover() {
 }
 window.addEventListener('resize', resize);
 $('#sunHour').oninput = e => setSun(+e.target.value);
-$('#vTop').onclick = () => { // 휴대폰에서는 한 번 더 누르면 비스듬한 시점으로 돌아온다
-  if (phone() && $('#vTop').classList.contains('on')) flyTo({ theta: quarterSide(camSph().theta), phi: homeView().phi }); else flyTo({ theta: 0, phi: 0.01 });
-};
+$('#vTop').onclick = () => flyTo({ theta: 0, phi: 0.01 });
 // 화면 위쪽 안내: 벽 도구를 쓰는 동안 지금 무엇을 누르면 되는지 계속 보여 준다
 function setHud(extra) {
   const hud = $('#hud'), on = wallEdit || drawMode; hud.classList.toggle('off', !on); if (!on) return;
@@ -1155,9 +1163,9 @@ function flyTo(to) { // 지금 시점에서 부드럽게 옮겨 간다
   };
   step();
 }
-let orbSway = 0;
+let orbSway = 0; const ORB_SMALL = 46;
 function orbProject(v) { // 세계 방향 → 구 위의 화면 좌표와 앞뒤
-  const { theta, phi: p } = camSph(), t = theta + orbSway, R = 44, c = ORB / 2;
+  const { theta, phi: p } = camSph(), t = theta + orbSway, R = phone() ? ORB_SMALL : 44, c = ORB / 2;
   const x = v.x * Math.cos(t) - v.z * Math.sin(t);
   const y = -v.x * Math.cos(p) * Math.sin(t) + v.y * Math.sin(p) - v.z * Math.cos(p) * Math.cos(t);
   const z = v.x * Math.sin(p) * Math.sin(t) + v.y * Math.cos(p) + v.z * Math.sin(p) * Math.cos(t);
@@ -1169,7 +1177,7 @@ function drawOrb() {
   const fill = g.createRadialGradient(c - 14, c - 18, 4, c, c, 46);
   const small = phone(); // 휴대폰 지구본은 작아서 파랗게 칠하고 북쪽만 표시한다
   fill.addColorStop(0, small ? '#d9efff' : '#ffffff'); fill.addColorStop(1, small ? '#5db4f5' : '#dfe5ec');
-  g.fillStyle = fill; g.beginPath(); g.arc(c, c, 44, 0, 7); g.fill();
+  g.fillStyle = fill; g.beginPath(); g.arc(c, c, small ? ORB_SMALL : 44, 0, 7); g.fill();
   const ring = (fn, color, w) => {
     let prev = null; g.lineWidth = w;
     for (let i = 0; i <= 48; i++) {
@@ -1213,7 +1221,7 @@ orb.addEventListener('pointermove', e => {
   if (!orbDrag) return;
   const dx = e.clientX - orbDrag.x, dy = e.clientY - orbDrag.y; orbDrag.x = e.clientX; orbDrag.y = e.clientY; orbDrag.moved += Math.abs(dx) + Math.abs(dy);
   if (orbDrag.moved < (phone() ? 8 : 4)) return;
-  if (phone()) localStorage.setItem('furniture-orb', '1');
+  orbTouched = true;
   const sp = camSph(); sp.theta -= dx * (phone() ? 0.03 : 0.022); sp.phi -= dy * (phone() ? 0.025 : 0.018); setCam(sp);
 });
 orb.addEventListener('pointerup', e => {
@@ -1368,7 +1376,7 @@ const TOUR = [
 const TOUR_PHONE = [
   TOUR[0],
   { el: '#nav [data-go="add"]', emo: '🛋️', title: '놓고 싶은 가구를 고르세요', html: '<p>"가구 추가"를 누르고 목록에서 가구를 누르면 집 가운데에 놓여요.</p>' },
-  { ...TOUR[2], title: '가구를 누르고 화살표로 옮기세요', html: TOUR[2].html.replace('<p>', '<p>화살표를 누르면 조금씩 움직이고, 누르고 있으면 계속 가요. "벽 끝까지"를 고르면 벽까지 한 번에 가요. 손가락으로 끌어서 옮기려면 설정에서 터치 잠금을 끄세요. ') },
+  { ...TOUR[2], title: '가구를 누르고 화살표로 옮기세요', html: TOUR[2].html.replace('<p>', '<p>화살표를 누르면 조금씩 움직이고, 누르고 있으면 계속 가요. "벽 끝까지"를 고르면 벽까지 한 번에 가요. 손가락으로 끌어서 옮기려면 설정에서 가구 터치 잠금을 끄세요. ') },
   { el: '#remote', emo: '🧭', title: '집을 여러 방향에서 살펴보세요', html: TOUR[3].html.replace(/<p>.*<\/p>/, '<p>빈 곳을 한 손가락으로 끌면 보는 방향이 바뀌어요. 오른쪽 아래 지구본을 누르면 위에서 볼 수도 있어요. 두 손가락을 벌리면 가까이, 모으면 멀리 보여요.</p>') },
   { ...TOUR[4], el: '#nav [data-go="wall"]', html: TOUR[4].html.replace('"벽 지우기"를 누르고,', '"벽"에서 "벽 지우기"를 누르고,') },
   { ...TOUR[5], html: TOUR[5].html.replace('"링크 복사"를 누르고 메신저에 붙여넣으세요.', '"공유"를 누르고 보낼 사람을 고르세요.') },
@@ -1413,7 +1421,7 @@ for (const [btn, pop] of [['#bHelp', '#helpPop'], ['#bFile', '#filePop']]) {
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.pop') && !e.target.closest('#bHelp') && !e.target.closest('#bFile')) { $('#helpPop').classList.add('off'); $('#filePop').classList.add('off'); } });
 
 // 오른쪽 패널 탭: 가구 추가 / 속성
-function setTab(t) {
+function setTab(t) { closePick();
   curTab = t; $('#sheetTitle').textContent = { add: '가구 추가', prop: '가구 설정', home: '채광·풍수' }[t]; syncNav();
   for (const b of document.querySelectorAll('#tabs button')) b.classList.toggle('on', b.dataset.tab === t);
   $('#paneAdd').classList.toggle('off', t !== 'add'); $('#paneProp').classList.toggle('off', t !== 'prop'); $('#paneHome').classList.toggle('off', t !== 'home');
@@ -1422,7 +1430,7 @@ for (const b of document.querySelectorAll('#tabs button')) b.onclick = () => set
 
 /* ───────── 휴대폰: 아래 메뉴, 올라오는 창, 고른 가구 카드 ───────── */
 const sheetHalf = () => Math.round(Math.min(innerHeight * 0.52, 480)), sheetFull = () => stage.clientHeight - 8;
-function setSheet(to) {
+function setSheet(to) { if (!to) closePick();
   if (!phone()) return;
   sheet = to; const R = $('#right'); R.classList.toggle('open', !!to);
   if (to) { R.style.setProperty('--sh', (to === 'full' ? sheetFull() : sheetHalf()) + 'px'); setViewMenu(false); setWallMenu(false); }
@@ -1443,7 +1451,7 @@ function syncNav() {
   const wall = !$('#wallMenu').classList.contains('off') || $('#vEdit').classList.contains('on') || $('#vDraw').classList.contains('on'), view = !$('#viewMenu').classList.contains('off');
   for (const b of $('#nav').children) { const g = b.dataset.go; b.classList.toggle('on', g === 'wall' ? wall : g === 'view' ? view : !!sheet && curTab === g); }
 }
-let locked = localStorage.getItem('furniture-lock') !== '0', lockTold = false; // 터치 잠금: 켜 두면 손가락으로 끌어도 가구가 움직이지 않고 화살표로만 옮긴다
+let locked = localStorage.getItem('furniture-lock') !== '0', lockTold = false; // 가구 터치 잠금: 켜 두면 손가락으로 끌어도 가구가 움직이지 않고 화살표로만 옮긴다
 function setLock(on) { locked = on; localStorage.setItem('furniture-lock', on ? '1' : '0'); $('#vLock').classList.toggle('on', on); $('#vLock').setAttribute('aria-pressed', String(on)); }
 setLock(locked);
 $('#vLock').onclick = () => { setLock(!locked); toast(locked ? '잠갔어요. 화살표로만 옮겨요' : '풀었어요. 가구를 누르고 끌어서 옮기세요'); };
@@ -1522,14 +1530,14 @@ $('#posMore').onclick = e => e.currentTarget.classList.toggle('on');
   for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $('#scPad').addEventListener(t, stop); window.addEventListener('blur', stop);
   $('#scPad').addEventListener('keydown', e => { const b = e.target.closest('[data-mv]'); if (b && (e.key === 'Enter' || e.key === ' ')) cellMove(...screenStep(...b.dataset.mv.split(',').map(Number), 1)); });
 }
-let orbHints = 0;
-function hintOrb() { // 지구본을 한 번 끌어 볼 때까지, 가끔 저절로 좌우로 돌아서 끌 수 있다는 것을 보여 준다
-  if (localStorage.getItem('furniture-orb') || orbHints >= 6) return; setTimeout(hintOrb, 9000);
-  if (!phone() || sheet || orbDrag || document.hidden) return; orbHints++; const t0 = performance.now();
-  const step = () => { const t = (performance.now() - t0) / 2200; orbSway = t < 1 && !orbDrag ? Math.sin(t * Math.PI * 2) * 1.1 : 0; drawOrb(); if (t < 1 && !orbDrag) requestAnimationFrame(step); };
+let orbTouched = false;
+function hintOrb() { // 지구본이 저절로 좌우로 천천히 돌아서 끌 수 있다는 것을 보여 준다. 한 번 끌어 보면 그 뒤로는 가만히 있는다
+  if (orbTouched || matchMedia('(prefers-reduced-motion: reduce)').matches) return; setTimeout(hintOrb, 5200);
+  if (!phone() || sheet || orbDrag || document.hidden) return; const t0 = performance.now();
+  const step = () => { const t = (performance.now() - t0) / 3400, go = t < 1 && !orbDrag; orbSway = go ? Math.sin(t * Math.PI * 2) * Math.sin(t * Math.PI) * 1.5 : 0; drawOrb(); if (go) requestAnimationFrame(step); };
   step();
 }
-setTimeout(hintOrb, 1800);
+setTimeout(hintOrb, 1200);
 $('#status').onclick = () => { if (phone()) toast($('#status').textContent); };
 function fitDevice() { // 화면 크기가 바뀌어 휴대폰 ↔ PC 모양이 바뀔 때
   const on = phone(); document.documentElement.classList.toggle('phone', on);
@@ -2783,18 +2791,32 @@ function renderSel(id, s) {
 }
 
 // 배치한 가구 목록: 누르면 그 가구가 선택된다
+const thumbDone = new Map(), thumbWait = []; let thumbDraw = null, thumbBusy = false; // 놓은 가구 그림: 같은 모양은 한 번만 그린다
+function thumbFor(img, it) {
+  const k = [it.w, it.d, it.h, it.color, it.kind].join();
+  if (thumbDone.has(k)) { img.src = thumbDone.get(k); return; }
+  thumbWait.push([img, k, { name: '', w: it.w, d: it.d, h: it.h, color: it.color, kind: it.kind }]); thumbRun();
+}
+function thumbRun() {
+  if (!thumbDraw || thumbBusy || !thumbWait.length) return; thumbBusy = true;
+  setTimeout(() => {
+    for (let n = 0; n < 4 && thumbWait.length; n++) { const [img, k, spec] = thumbWait.shift(); if (!img.isConnected) continue; if (!thumbDone.has(k)) thumbDone.set(k, thumbDraw(spec)); img.src = thumbDone.get(k); }
+    thumbBusy = false; thumbRun();
+  }, 60);
+}
 let layersKey = '';
 function renderLayers() {
-  const ids = Object.keys(items), key = ids.map(id => id + items[id].name + items[id].w + items[id].d + items[id].color + lastIssues.has(id)).join('|') + '#' + selId;
+  const ids = Object.keys(items), key = ids.map(id => id + items[id].name + items[id].w + items[id].d + items[id].h + items[id].kind + items[id].color + areaName(items[id].x, items[id].y) + lastIssues.has(id)).join('|') + '#' + selId;
   if (key === layersKey) return; layersKey = key;
   const box = $('#layers'); box.textContent = ''; $('#layerCount').textContent = ids.length ? `${ids.length}개` : '';
   if (!ids.length) { box.innerHTML = '<p>아직 놓은 가구가 없어요. "가구 추가" 탭에서 골라 보세요.</p>'; return; }
   for (const id of ids) {
     const it = items[id], b = document.createElement('button');
-    const sw = document.createElement('i'); sw.style.background = it.color;
+    const pic = document.createElement('img'); pic.alt = ''; thumbFor(pic, it);
+    const txt = document.createElement('span'), at = document.createElement('em'); at.textContent = areaName(it.x, it.y);
     const nm = document.createElement('b'); nm.textContent = it.name;
     const sz = document.createElement('small'); sz.textContent = `${it.w}×${it.d}`;
-    b.append(sw, nm, sz); b.classList.toggle('on', id === selId);
+    txt.append(nm, at); b.append(pic, txt, sz); b.classList.toggle('on', id === selId);
     if (lastIssues.has(id) && lastIssues.get(id).some(i => i.level !== 'tip')) { b.classList.add('bad'); b.title = '배치에 문제가 있어요'; }
     b.onclick = () => { if (phone()) focusItem(id); else { selId = id; render(); } $('#paneProp').scrollTop = 0; };
     box.appendChild(b);
@@ -2867,7 +2889,7 @@ canvasEl.addEventListener('pointermove', e => {
   if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pinch) { if (fingers.size === 2) { const sp = camSph(); sp.radius = pinch.r * pinch.d / Math.max(20, spread()); setCam(sp); } return; }
   if (!drag) {
-    if (phone() && locked && !lockTold && tapId && tapId === selId && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 16) { lockTold = true; toast('잠겨 있어요. 끌어서 옮기려면 설정에서 터치 잠금을 끄세요'); }
+    if (phone() && locked && !lockTold && tapId && tapId === selId && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 16) { lockTold = true; toast('잠겨 있어요. 끌어서 옮기려면 설정에서 가구 터치 잠금을 끄세요'); }
     if (drawMode && drawStart) { // 벽 세우기 미리보기
       const g = groundPoint(e); if (!g) return;
       const p = snapPoint(g);
@@ -2942,6 +2964,7 @@ const PROMOS = { // 기획전: 배너, 상품 주소, 메뉴에 쓰는 짧은 �
 const subName = t => t.replace(/^(기획전|오늘의집) · /, '');
 let chipType = '전체', promoSub = '전체';
 function filterCatalog() {
+  closePick();
   const q = $('#q').value.trim(); let total = 0;
   for (const grid of document.querySelectorAll('#catalog .grid')) {
     let any = false; const promo = grid.dataset.type in PROMOS;
@@ -2966,6 +2989,13 @@ for (const title of ['전체', ...new Set(CATALOG.filter(c => !c[3]).map(c => GR
   chip.onclick = () => { chipType = title; filterCatalog(); };
   $('#chips').appendChild(chip);
 }
+function closePick() { $('#pick').classList.add('off'); document.querySelector('#catalog .picked')?.classList.remove('picked'); }
+function openPick(b, o) { // 같은 가구를 다시 누르면 고른 것을 푼다
+  const again = b.classList.contains('picked'); closePick(); if (again) return;
+  b.classList.add('picked'); $('#pkName').textContent = o.name; $('#pkImg').src = b.firstChild.src; $('#pkSize').textContent = `${o.w}×${o.d}×${o.h}`;
+  $('#pkLink').classList.toggle('off', !o.link); if (o.link) $('#pkLink').href = o.link;
+  $('#pkAdd').onclick = o.put; $('#pick').classList.remove('off'); b.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
 const thumbQueue = [];
 for (const [title, list, note, chip] of CATALOG) {
   const h3 = document.createElement('h3'); h3.textContent = title; h3.dataset.t = title; $('#catalog').appendChild(h3);
@@ -2975,7 +3005,8 @@ for (const [title, list, note, chip] of CATALOG) {
     const b = document.createElement('button');
     b.innerHTML = `<img alt=""><b>${name}</b><small>${w}×${d}</small>`;
     b.dataset.name = name; b.title = `${name} · ${w}×${d}×${h}mm`;
-    b.onclick = () => { addItem(name, w, d, h, color, kind, e, uid && PROMOS[chip].link + uid); toast(phone() ? (locked ? '놓았어요. 화살표로 옮기세요' : '놓았어요. 끌어서 옮기세요') : `화면 가운데에 놓았어요: ${name}`); setSheet(''); };
+    const link = uid && PROMOS[chip].link + uid, put = () => { addItem(name, w, d, h, color, kind, e, link); toast(phone() ? (locked ? '놓았어요. 화살표로 옮기세요' : '놓았어요. 끌어서 옮기세요') : `화면 가운데에 놓았어요: ${name}`); setSheet(''); };
+    b.onclick = () => phone() ? openPick(b, { name, w, d, h, link, put }) : put(); // 휴대폰은 잘못 누르기 쉬워 한 번 더 확인한다
     grid.appendChild(b);
     thumbQueue.push([b.firstChild, { name: '', w, d, h, color, kind }]);
   }
@@ -3006,15 +3037,17 @@ function makeThumbs() {
   sc.add(new THREE.HemisphereLight(0xffffff, 0xcfc8bc, 2.3));
   const l = new THREE.DirectionalLight(0xffffff, 1.8); l.position.set(-2, 5, 4); sc.add(l);
   const cam = new THREE.PerspectiveCamera(28, 1, 10, 200000), box = new THREE.Box3(), c = new THREE.Vector3(), sz = new THREE.Vector3();
+  const draw = spec => {
+    const g = buildNode('thumb', spec, false, true); sc.add(g); box.setFromObject(g); box.getCenter(c); box.getSize(sz);
+    cam.position.copy(c).add(new THREE.Vector3(0.75, 0.62, 1).normalize().multiplyScalar(sz.length() / 2 / Math.sin(14 * Math.PI / 180) * 1.02));
+    cam.lookAt(c); r.render(sc, cam); sc.remove(g); return r.domElement.toDataURL();
+  };
+  thumbDraw = draw; thumbRun();
   // 목록에서 보이는 것만 그린다. 수백 개를 한꺼번에 그리면 휴대폰이 느려진다
   const want = new Map(thumbQueue), ready = []; let busy = false;
   const step = () => {
     for (let n = 0; n < 4 && ready.length; n++) {
-      const img = ready.shift(), g = buildNode('thumb', want.get(img), false, true);
-      sc.add(g); box.setFromObject(g); box.getCenter(c); box.getSize(sz);
-      const rad = sz.length() / 2;
-      cam.position.copy(c).add(new THREE.Vector3(0.75, 0.62, 1).normalize().multiplyScalar(rad / Math.sin(14 * Math.PI / 180) * 1.02));
-      cam.lookAt(c); r.render(sc, cam); img.src = r.domElement.toDataURL(); sc.remove(g);
+      const img = ready.shift(); img.src = draw(want.get(img));
     }
     busy = ready.length > 0; if (busy) setTimeout(step, 0);
   };
