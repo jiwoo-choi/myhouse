@@ -278,6 +278,7 @@
   .iss summary > svg { width: 14px; height: 14px; } .iss.bad summary > svg { color: #d93a14; } .iss.warn summary > svg { color: #c27a00; }
   .iss summary b { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: var(--ink); }
   .iss summary p { flex: 1; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 400; color: var(--sub); }
+  .iss .fix { flex: none; height: 26px; padding: 0 10px; border-radius: 8px; background: var(--accent-soft); color: #0b6fc2; font-size: 12px; font-weight: 600; } .phone .iss .fix { height: 36px; padding: 0 12px; font-size: 13px; }
   .iss .check { padding: 4px 8px 12px; }
 
 
@@ -355,29 +356,40 @@
   #sheetHead button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #5c6573; } #sheetHead svg { width: 20px; height: 20px; }
   .phone .pane { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
   /* 화면 위 단추 */
-  .phone #remote { top: auto; left: auto; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + var(--lift, 0px)); width: auto; display: flex; flex-direction: row-reverse; align-items: center; padding: 3px; border-radius: 30px; border: 1px solid #cfd6df; box-shadow: 0 3px 12px rgba(23,32,51,.16); transition: bottom .2s, transform .1s; } .phone #remote:not(.open):active { transform: scale(.95); background: var(--field); }
-  .phone #orbMore { order: 1; display: flex; align-items: center; gap: 4px; height: 50px; padding: 0 6px 0 12px; font-size: 14px; font-weight: 600; color: var(--ink); } #orbMore svg { width: 14px; height: 14px; stroke-width: 2; transition: transform .15s; } .phone #remote.open #orbMore svg { transform: rotate(180deg); } .phone #remote .views { order: 2; } /* 평소에는 작은 지구본만 둔다. 끌면 집이 돌고, 누르면 시점 버튼이 옆으로 펼쳐진다. 가구 카드가 뜨면 그 위로 비킨다 */
-  .phone #remote > :not(.views):not(#orb):not(#orbMore), .phone #remote .views + .views { display: none; }
-  .phone #orb { width: 50px; height: 50px; margin: 0; border-radius: 50%; } .phone #remote .views { display: none; gap: 0; margin: 0; padding-left: 8px; } .phone #remote.open .views:not(.views + .views) { display: flex; }
-  .phone #remote .views button { flex: none; display: grid; justify-items: center; align-content: center; gap: 2px; width: 52px; height: 50px; padding: 0; border-radius: 14px; background: none; font-size: 11px; font-weight: 500; color: #444c59; } .phone #remote .views svg { width: 20px; height: 20px; stroke-width: 1.4; }
+  .phone #remote { top: auto; left: auto; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + var(--lift, 0px)); width: auto; display: flex; flex-direction: row-reverse; align-items: center; padding: 3px; border-radius: 30px; box-shadow: 0 1px 6px rgba(23,32,51,.12); transition: bottom .2s, transform .1s; } .phone #remote:not(.open):active { transform: scale(.95); background: var(--field); }
+  .phone #remote > :not(.views):not(#orb):not(#orbMore):not(#orbZoom), .phone #remote .views + .views { display: none; }
+  /* 오른쪽부터: 지구본 · 확대/축소 · (펼치면) 시점 버튼들 · 펼치기 */
+  .phone #orbMore { order: 6; display: grid; place-items: center; width: 34px; height: 50px; padding: 0; color: #5c6573; } #orbMore svg { width: 16px; height: 16px; stroke-width: 1.8; transition: transform .2s; } .phone #remote.open #orbMore svg { transform: rotate(180deg); }
+  .phone #orbZoom { order: 3; display: flex; margin-right: 4px; } #orbZoom button { display: grid; place-items: center; width: 40px; height: 50px; padding: 0; border-radius: 12px; color: var(--ink); } #orbZoom button:active { background: var(--field); } #orbZoom svg { width: 18px; height: 18px; stroke-width: 1.6; }
+  .phone #remote .views { order: 5; } .phone #vLock { display: flex; }
+  @media (max-width: 339px) { .phone #remote.open #orbZoom { display: none; } }
+  .phone #orb { order: 2; width: 50px; height: 50px; margin: 0; border-radius: 50%; }
+  .phone #remote .views { display: none; gap: 0; margin: 0; padding: 0; } .phone #remote.open .views:not(.views + .views) { display: flex; }
+  /* 터치 잠금 */
+  .phone #remote .views button { flex: none; display: grid; justify-items: center; align-content: center; gap: 2px; width: 50px; height: 50px; padding: 0; border-radius: 14px; background: none; font-size: 11px; font-weight: 500; color: #444c59; } .phone #remote .views svg { width: 20px; height: 20px; stroke-width: 1.4; }
   .phone #remote .views button:active { background: var(--field); } .phone #remote .views button.on { background: var(--accent-soft); color: #0b6fc2; }
   #scPad.diag svg { transform: rotate(45deg); }
   .phone #hud { top: auto; bottom: 10px; left: 10px; right: 10px; transform: none; padding: 12px 12px 12px 16px; border-radius: 14px; font-size: 14px; white-space: normal; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; word-break: keep-all; }
   .phone #hud button { grid-area: 1 / 2 / 3 / 3; align-self: center; height: 42px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--accent); color: #fff; }
   .phone #hud span { font-weight: 400; font-size: 13px; color: #5c6573; }
   .phone #toast { top: 60px; bottom: auto; width: max-content; max-width: calc(100% - 24px); white-space: normal; text-align: center; word-break: keep-all; font-size: 14px; padding: 10px 16px; z-index: 6; }
-  .phone #viewMenu, .phone #wallMenu { display: block; position: absolute; left: 10px !important; right: 10px; bottom: 10px; width: auto; z-index: 4; padding: 8px; }
+  /* 벽·보기 설정도 다른 메뉴와 같은 바텀시트로 */
+  .phone #viewMenu, .phone #wallMenu { display: block !important; position: absolute; left: 0 !important; right: 0; bottom: 0; width: auto; max-width: 560px; margin: 0 auto; z-index: 5; padding: 0 6px 12px; border-radius: 18px 18px 0 0; box-shadow: 0 -2px 16px rgba(23,32,51,.10); transition: transform .24s ease, visibility 0s; }
+  .phone #viewMenu.off, .phone #wallMenu.off { transform: translateY(calc(100% + 20px)); visibility: hidden; transition: transform .24s ease, visibility 0s .24s; } .phone #viewMenu.pull, .phone #wallMenu.pull { transition: none; }
+  .phone .sheetTop { display: flex; align-items: center; position: relative; height: 54px; padding: 10px 0 0 12px; touch-action: none; }
+  .sheetTop i { position: absolute; left: 50%; top: 7px; width: 36px; height: 4px; margin-left: -18px; border-radius: 4px; background: #d3d8e1; } .sheetTop b { flex: 1; font-size: 17px; font-weight: 700; letter-spacing: -.02em; } .sheetTop button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #5c6573; } .sheetTop svg { width: 20px; height: 20px; }
   .phone .sw { padding: 13px 12px; min-height: 56px; } .phone .sw b { font-size: 15px; } .phone .sw small { font-size: 13px; } .phone .sw svg { width: 20px; height: 20px; }
   .phone .sw u { width: 44px; height: 26px; } .phone .sw u::after { width: 22px; height: 22px; } .phone .sw.on u::after { left: 20px; }
   /* 고른 가구 카드 */
-  .phone #selCard { display: block; left: 10px; right: 10px; bottom: 10px; max-width: 460px; margin: 0 auto; padding: 6px; z-index: 3; }
+  .phone #selCard { display: block; left: 10px; right: 10px; bottom: 10px; max-width: 460px; margin: 0 auto; padding: 4px 4px 0; z-index: 3; }
   #selCard .who { display: flex; align-items: center; height: 42px; padding-left: 10px; gap: 8px; } #selCard .who span { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; }
   #selCard .who b { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #selCard .who small { flex: none; color: var(--sub); font-size: 12px; }
-  #scWarn { flex: none; height: 32px; padding: 0 12px; border-radius: 16px; background: #fff0ec; color: #d93a14; font-size: 13px; font-weight: 600; } #scClose { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: var(--sub); } #scClose svg { width: 18px; height: 18px; }
-  #selCard .acts { display: grid; grid-template-columns: repeat(5, 1fr); } #selCard .acts button { display: grid; justify-items: center; align-content: center; gap: 4px; height: 54px; padding: 0; border-radius: 12px; font-size: 12px; font-weight: 500; color: #444c59; }
-  #selCard .acts svg { width: 20px; height: 20px; stroke-width: 1.4; pointer-events: none; } #selCard .acts button:active, #selCard .acts .on { background: var(--field); } #selCard .acts .danger { color: var(--danger); }
-  #scPad { display: grid; grid-template-columns: repeat(4, 1fr) auto; align-items: center; gap: 6px; padding: 6px 6px 4px; } #scPad button { display: grid; place-items: center; height: 46px; padding: 0; border-radius: 12px; background: var(--field); } #scPad button:active { background: #dbe0e8; } #scPad svg { width: 20px; height: 20px; }
-  #scPad small { padding: 0 6px; font-size: 12px; color: var(--sub); text-align: center; line-height: 1.35; }
+  #scIssue { display: flex; align-items: center; gap: 8px; margin: 0 8px 8px; padding: 2px 2px 2px 12px; border-radius: 12px; background: #fff3ef; } #scIssue.off { display: none; } #scWhy { flex: 1; min-width: 0; height: 36px; padding: 0; text-align: left; font-size: 13px; font-weight: 500; color: #b8300f; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #scFix { flex: none; height: 36px; padding: 0 12px; font-size: 13px; font-weight: 700; color: #d93a14; }
+  #scClose { flex: none; display: grid; place-items: center; width: 42px; height: 42px; padding: 0; color: var(--sub); } #scClose svg { width: 18px; height: 18px; }
+  /* 위계: ① 옮기기·돌리기만 큰 버튼 ② 움직이는 거리는 글자로 ③ 설정·복제·삭제는 맨 아래에 작게 */
+  #scPad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 2px 8px 0; } #scPad button { display: flex; align-items: center; justify-content: center; gap: 3px; height: 50px; padding: 0; border-radius: 12px; background: var(--field); color: var(--ink); } #scPad button:active { background: #dbe0e8; } #scPad svg { width: 20px; height: 20px; } #scPad em { font-style: normal; font-size: 13px; font-weight: 600; } #scPad .rot svg { width: 17px; height: 17px; transform: none !important; }
+  #scStep { display: flex; align-items: center; height: 42px; padding: 0 10px 0 12px; font-size: 13px; } #scStep span { color: var(--sub); margin-right: 6px; } #scStep button { height: 42px; padding: 0 10px; font-size: 13px; font-weight: 500; color: var(--sub); } #scStep .on { color: var(--ink); font-weight: 700; }
+  #selCard .acts { display: flex; align-items: center; margin: 0 8px; border-top: 1px solid var(--line); } #selCard .acts i { flex: 1; } #selCard .acts button { display: flex; align-items: center; gap: 5px; height: 44px; padding: 0 8px; font-size: 13px; font-weight: 500; color: #5c6573; } #selCard .acts button:first-child { padding-left: 4px; } #selCard .acts button:last-child { padding-right: 4px; } #selCard .acts svg { width: 16px; height: 16px; pointer-events: none; } #selCard .acts button:active { color: var(--ink); }
   /* 가구 추가 */
   .phone #lhead { position: sticky; top: 0; z-index: 3; background: #fff; padding: 2px 16px 10px; } .phone .inPromo #lhead { position: static; }
   .phone #lhead .f { height: 44px; border-radius: 12px; }
@@ -386,7 +398,7 @@
   .phone #promos { margin-top: 4px; } .phone #promoBack { height: 44px; font-size: 15px; } .phone #promoHead { padding-top: 0; } .phone #promoHead h2 { margin-top: 2px; font-size: 18px; } .phone #promoHead p { font-size: 13px; }
   .phone #promoSub { overflow-x: auto; justify-content: flex-start; gap: 4px; margin: 0; padding: 0 12px; } .phone #promoSub button { flex: none; height: 44px; padding: 0 10px; font-size: 15px; margin: 0; }
   .phone #catalog .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px 0; } .phone #catalog h3 { font-size: 16px; } .phone #catalog b { font-size: 13px; } .phone #catalog small { font-size: 12px; }
-  .phone #catalog .grid button:hover { background: none; } .phone #catalog .grid button:hover img { background: var(--field); } .phone #catalog .grid button:active { background: #dbe0e8; } .phone #catalog .grid button::after { opacity: 1; }
+  .phone #catalog .grid button:hover { background: none; } .phone #catalog .grid button:hover img { background: var(--field); } .phone #catalog .grid button:active { background: #dbe0e8; } .phone #catalog .grid button::after { display: none; } .phone #catalog .grid button { transition: transform .1s, background .12s; } .phone #catalog .grid button:active { transform: scale(.96); }
   /* 속성·채광 */
   .phone .sec > h2 { font-size: 15px; } .phone .sec > h2 small { font-size: 13px; } .phone .head { padding: 0 10px 4px 11px; } .phone .head input { height: 44px; font-size: 18px !important; } .phone .head button { width: 44px; height: 44px; display: grid; place-items: center; } .phone .head svg { width: 20px; height: 20px; }
   /* 속성: 이름표를 위에 올리고 값은 크게. 좌표는 접어 두고, 자주 쓰는 것부터 크기 → 돌리기 → 색 → 쌓기 */
@@ -413,7 +425,7 @@
     .phone #right { left: auto; margin: 0; width: min(380px, 52vw); height: calc(100dvh - var(--bar) - var(--nav)) !important; border-radius: 0; transform: translateX(calc(100% + 20px)); }
     .phone #right.kb { height: calc(100dvh - var(--kb)) !important; }
     #nav button { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; } #nav svg { width: 18px; height: 18px; } #nav em { left: auto; right: 8px; top: 3px; }
-    .phone #selCard, .phone #hud, .phone #viewMenu, .phone #wallMenu { right: auto; width: min(420px, calc(100% - 20px)); margin: 0; } #selCard .acts button { height: 46px; }
+    .phone #viewMenu, .phone #wallMenu { left: auto !important; width: min(380px, 52vw); border-radius: 18px 0 0 0; } .phone #selCard, .phone #hud { right: auto; width: min(420px, calc(100% - 20px)); margin: 0; } #scPad button { height: 42px; } #scStep, #scStep button { height: 34px; } #selCard .acts button { height: 38px; }
   }
 </style>
 <script type="importmap">
@@ -442,7 +454,8 @@
       <h2>조작</h2>
       <div class="keys only-phone" style="grid-template-columns:auto 1fr">
         <kbd>가구 누르기</kbd><span>고르기. 회전·복제·삭제 버튼이 떠요</span>
-        <kbd>고른 가구 끌기</kbd><span>옮기기</span>
+        <kbd>격자 이동</kbd><span>화살표로 50cm·10cm씩 옮기거나, 벽까지 한 번에 붙이기</span>
+        <kbd>터치 잠금</kbd><span>설정에서 끄면 가구를 손가락으로 끌어 옮길 수 있어요</span>
         <kbd>빈 곳 끌기</kbd><span>보는 방향 바꾸기. "위에서 보기"일 때는 화면 옮기기</span>
         <kbd>지구본</kbd><span>끌어서 집 돌리기. 누르면 돌리기·위에서·처음으로 버튼이 나와요</span>
         <kbd>두 손가락</kbd><span>벌리면 가까이, 모으면 멀리. 같이 끌면 화면 옮기기</span>
@@ -601,24 +614,23 @@
   </div>
 
   <div id="viewMenu" class="float off">
+    <div class="sheetTop only-phone"><i></i><b>설정</b><button aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <button id="vLock" class="sw only-phone"><svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.500"/><path d="M5 7V5a3 3 0 016 0v2"/></svg><span><b>터치 잠금</b><small>손가락에 스쳐도 가구가 움직이지 않아요</small></span><u></u></button>
     <button id="vWall" class="sw"><svg viewBox="0 0 16 16"><path d="M3 13V3h10v10M3 8h10M8 3v5M5.500 8v5M10.500 8v5"/></svg><span><b>높은 벽 보기</b><small>벽을 실제 높이로 세워요</small></span><u></u></button>
     <button id="vPeople" class="sw"><svg viewBox="0 0 16 16"><circle cx="8" cy="3.500" r="1.800"/><path d="M8 5.500v4.500M5 7.500h6M8 10l-2 4M8 10l2 4"/></svg><span><b>사람 돌아다니기</b><small>163·180cm 두 사람이 걸어 다녀요</small></span><u></u></button>
     <button id="vLabels" class="sw on"><svg viewBox="0 0 16 16"><path d="M2.500 3.500h6l5 5-4.500 4.500-5-5z"/><circle cx="5.500" cy="6.500" r=".800"/></svg><span><b>이름표</b><small>가구 위에 이름을 띄워요</small></span><u></u></button>
   </div>
   <div id="wallMenu" class="float off">
+    <div class="sheetTop only-phone"><i></i><b>벽</b><button aria-label="닫기"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
     <button id="wEdit" class="sw"><svg viewBox="0 0 16 16"><path d="M9.500 3.500l3 3L6 13H3v-3z"/><path d="M9 14h4"/></svg><span><b>벽 지우기</b><small>벽이나 창문을 눌러 없애요. 다시 누르면 되살아나요</small></span></button>
     <button id="wDraw" class="sw"><svg viewBox="0 0 16 16"><path d="M3 13L13 3"/><circle cx="2.500" cy="13.500" r="1.200"/><circle cx="13.500" cy="2.500" r="1.200"/></svg><span><b>벽 세우기</b><small>시작점과 끝점을 차례로 눌러요</small></span></button>
   </div>
   <div id="selCard" class="float off">
-    <div class="who"><span><b id="scName"></b><small id="scSize"></small></span><button id="scWarn" class="off">문제 보기</button><button id="scClose" aria-label="선택 해제"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
-    <div class="acts">
-      <button data-act="rot90"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 11-1.700-3.750"/><path d="M13 2v3h-3"/></svg>90° 회전</button>
-      <button id="scMove"><svg viewBox="0 0 16 16"><path d="M8 2v12M2 8h12M6.200 3.800L8 2l1.800 1.800M6.200 12.200L8 14l1.800-1.800M3.800 6.200L2 8l1.800 1.800M12.200 6.200L14 8l-1.800 1.800"/></svg>조금씩 이동</button>
-      <button data-act="dup"><svg viewBox="0 0 16 16"><rect x="5.500" y="5.500" width="8" height="8" rx="1.500"/><path d="M10.500 3.500v-.500a1 1 0 00-1-1h-6a1 1 0 00-1 1v6a1 1 0 001 1h.500"/></svg>복제</button>
-      <button id="scMore"><svg viewBox="0 0 16 16"><path d="M2.500 5h6M12 5h1.500M2.500 11H4M7.500 11h6"/><circle cx="10.200" cy="5" r="1.700"/><circle cx="5.700" cy="11" r="1.700"/></svg>가구 설정</button>
-      <button data-act="del" class="danger"><svg viewBox="0 0 16 16"><path d="M2.500 4.500h11M6 4.500v-2h4v2M4 4.500l.500 9h7l.500-9"/></svg>삭제</button>
-    </div>
-    <div id="scPad" class="off"><button data-mv="-1,0" aria-label="왼쪽으로"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><button data-mv="0,1" aria-label="위로"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button><button data-mv="0,-1" aria-label="아래로"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button><button data-mv="1,0" aria-label="오른쪽으로"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><small>한 번에<br>5cm</small></div>
+    <div class="who"><span><b id="scName"></b><small id="scSize"></small></span><button id="scClose" aria-label="선택 해제"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <div id="scIssue" class="off"><button id="scWhy"></button><button id="scFix">수정하기</button></div>
+    <div id="scPad"><button data-mv="-1,0" aria-label="왼쪽으로"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button><button data-mv="0,1" aria-label="위로"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4"/></svg></button><button data-mv="0,-1" aria-label="아래로"><svg viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4"/></svg></button><button data-mv="1,0" aria-label="오른쪽으로"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="rot" data-act="rot90" aria-label="90도 회전"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 11-1.700-3.750"/><path d="M13 2v3h-3"/></svg><em>90°</em></button></div>
+    <div id="scStep" role="group" aria-label="화살표 한 번에 움직이는 거리"><span>한 번에</span><button data-step="500">50cm</button><button data-step="100">10cm</button><button data-step="wall">벽까지</button></div>
+    <div class="acts"><button id="scMore"><svg viewBox="0 0 16 16"><path d="M2.500 5h6M12 5h1.500M2.500 11H4M7.500 11h6"/><circle cx="10.200" cy="5" r="1.700"/><circle cx="5.700" cy="11" r="1.700"/></svg>가구 설정</button><i></i><button data-act="dup"><svg viewBox="0 0 16 16"><rect x="5.500" y="5.500" width="8" height="8" rx="1.500"/><path d="M10.500 3.500v-.500a1 1 0 00-1-1h-6a1 1 0 00-1 1v6a1 1 0 001 1h.500"/></svg>복제</button><button data-act="del" class="danger"><svg viewBox="0 0 16 16"><path d="M2.500 4.500h11M6 4.500v-2h4v2M4 4.500l.500 9h7l.500-9"/></svg>삭제</button></div>
   </div>
   <div id="tools" class="float">
     <button id="mSelect" class="on" title="가구 선택·이동 (V)"><svg viewBox="0 0 16 16"><path d="M3 2l9.500 5-4 1.500L7 12.500z"/></svg><span>선택</span></button>
@@ -632,7 +644,8 @@
     <div class="grip" title="끌어서 카드 옮기기 · 두 번 누르면 제자리로"></div>
     <div class="ttl"><span><i class="tf">🧭</i> 보는 방향</span><button class="fold" title="접기" aria-label="접기" aria-expanded="true"><svg viewBox="0 0 16 16"><path d="M4 10l4-4 4 4"/></svg></button></div>
     <canvas id="orb" title="공을 끌면 집을 보는 방향이 바뀌어요. 동서남북을 누르면 그 방향에서 볼 수 있어요"></canvas>
-    <button id="orbMore" class="only-phone" aria-label="시점 버튼 펼치기" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M10 3.500L5.500 8l4.500 4.500"/></svg>시점</button>
+    <button id="orbMore" class="only-phone" aria-label="시점 버튼 펼치기" aria-expanded="false"><svg viewBox="0 0 16 16"><path d="M10 3.500L5.500 8l4.500 4.500"/></svg></button>
+    <div id="orbZoom" class="only-phone"><button data-z="out" aria-label="멀리서 보기"><svg viewBox="0 0 16 16"><path d="M3.500 8h9"/></svg></button><button data-z="in" aria-label="가까이에서 보기"><svg viewBox="0 0 16 16"><path d="M8 3.500v9M3.500 8h9"/></svg></button></div>
     <div class="btns views">
       <button id="vSpin" class="only-phone"><svg class="only-phone" viewBox="0 0 16 16"><path d="M2 8c0-1.700 2.700-3 6-3s6 1.300 6 3-2.700 3-6 3"/><path d="M10 9L8 11l2 2"/></svg>돌리기</button>
       <button id="vTop" title="바로 위에서 내려다보기 (1)"><svg class="only-phone" viewBox="0 0 16 16"><path d="M2.500 2.500h11v11h-11zM2.500 8H8M8 2.500v11"/></svg>위에서<span class="only-pc"> 보기</span></button>
@@ -735,7 +748,7 @@
   <button data-go="prop"><svg viewBox="0 0 16 16"><path d="M3 7.500V5a2 2 0 012-2h6a2 2 0 012 2v2.500"/><path d="M1.500 8.500a1.300 1.300 0 012.600 0V10h7.800V8.500a1.300 1.300 0 012.600 0V12.500h-13zM3.500 12.500V14M12.500 12.500V14"/></svg>가구 설정</button>
   <button data-go="home"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.800"/><path d="M8 1.500v1.300M8 13.200v1.300M1.500 8h1.300M13.200 8h1.300M3.400 3.400l.900.900M11.700 11.700l.900.900M12.600 3.400l-.900.900M4.300 11.700l-.900.900"/></svg>채광·풍수<em id="navN" class="off"></em></button>
   <button data-go="wall"><svg viewBox="0 0 16 16"><path d="M2 3.500h12v9H2zM2 8h12M6 3.500V8M10 8v4.500"/></svg>벽</button>
-  <button data-go="view"><svg viewBox="0 0 16 16"><path d="M1.500 8S4 3.500 8 3.500 14.500 8 14.500 8 12 12.500 8 12.500 1.500 8 1.500 8z"/><circle cx="8" cy="8" r="2"/></svg>보기 설정</button>
+  <button data-go="view"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.100"/><path d="M8 1.600l1 1.900 2.100-.500 .400 2.100 2.100.500-.700 2 1.500 1.500-1.700 1.300.300 2.100-2.100.100-.800 2L8 13.600l-1.900 1-.800-2-2.100-.100.300-2.100L1.600 9.100l1.500-1.500-.700-2 2.100-.500.400-2.100L7 3.500z"/></svg>설정</button>
 </nav>
 
 <script type="module">
@@ -1072,9 +1085,19 @@ function resize() {
   renderer.setSize(w, h); camera.aspect = w / h; applyCover();
 }
 // 창이 올라와 가린 만큼 집을 남은 자리 가운데로 옮겨 보여 준다
+let aside = 0, raise = 36, raiseTo = 36; // 휴대폰에서 집을 위로 올려 두는 정도(px). 고른 가구가 카드에 가려지면 그만큼 더 올린다
+function raiseFor(it) {
+  const sx = it && lying() ? $('#selCard').offsetWidth / 2 : 0; if (sx !== aside) { aside = sx; applyCover(); }
+  let to = 36;
+  if (it && !lying()) { const h = stage.clientHeight, y = (1 - new THREE.Vector3(it.x, (it.e || 0), it.y).project(camera).y) / 2 * h + raise, limit = h - $('#selCard').offsetHeight - 120; to = Math.min(h * 0.55, Math.max(36, y - limit)); }
+  if (Math.abs(to - raiseTo) < 2) return; raiseTo = to; const from = raise, t0 = performance.now();
+  const step = () => { if (raiseTo !== to) return; const t = Math.min(1, (performance.now() - t0) / 240); raise = from + (to - from) * (1 - (1 - t) ** 3); applyCover(); if (t < 1) requestAnimationFrame(step); };
+  step();
+}
 function applyCover() {
   const w = stage.clientWidth, h = stage.clientHeight;
-  if (phone() && cover <= 1 && !lying()) { camera.zoom = 1; camera.setViewOffset(w, h, 0, 36, w, h); } // 아래 버튼이 집을 가리지 않게 조금 올려 놓는다
+  if (phone() && cover <= 1 && !lying()) { camera.zoom = 1; camera.setViewOffset(w, h, 0, raise, w, h); } // 아래 버튼이 집을 가리지 않게 조금 올려 놓는다
+  else if (phone() && cover <= 1 && aside) { camera.zoom = 0.85; camera.setViewOffset(w, h, -aside, 0, w, h); }
   else if (phone() && cover > 1) { const k = lying(); camera.zoom = 1 - (camSph().phi < 0.3 ? 0.35 : 0.08) * Math.min(1, cover / (k ? w : h)); camera.setViewOffset(w, h, k ? cover / 2 : 0, k ? 0 : Math.max(36, cover / 2), w, h); }
   else { camera.zoom = 1; camera.clearViewOffset(); camera.updateProjectionMatrix(); }
 }
@@ -1133,8 +1156,9 @@ function flyTo(to) { // 지금 시점에서 부드럽게 옮겨 간다
   };
   step();
 }
+let orbSway = 0;
 function orbProject(v) { // 세계 방향 → 구 위의 화면 좌표와 앞뒤
-  const { theta: t, phi: p } = camSph(), R = 44, c = ORB / 2;
+  const { theta, phi: p } = camSph(), t = theta + orbSway, R = 44, c = ORB / 2;
   const x = v.x * Math.cos(t) - v.z * Math.sin(t);
   const y = -v.x * Math.cos(p) * Math.sin(t) + v.y * Math.sin(p) - v.z * Math.cos(p) * Math.cos(t);
   const z = v.x * Math.sin(p) * Math.sin(t) + v.y * Math.cos(p) + v.z * Math.sin(p) * Math.cos(t);
@@ -1184,12 +1208,14 @@ controls.addEventListener('change', () => {
 controls.addEventListener('start', () => { camAnim++; });
 const openViews = (on = !$('#remote').classList.contains('open')) => { $('#remote').classList.toggle('open', on); $('#orbMore').setAttribute('aria-expanded', String(on)); };
 $('#orbMore').onclick = () => openViews();
+$('#orbZoom').onclick = e => { const b = e.target.closest('button'); if (b) $(b.dataset.z === 'in' ? '#camIn' : '#camOut').click(); };
 let orbDrag = null;
 orb.addEventListener('pointerdown', e => { orb.setPointerCapture(e.pointerId); camAnim++; orbDrag = { x: e.clientX, y: e.clientY, moved: 0 }; });
 orb.addEventListener('pointermove', e => {
   if (!orbDrag) return;
   const dx = e.clientX - orbDrag.x, dy = e.clientY - orbDrag.y; orbDrag.x = e.clientX; orbDrag.y = e.clientY; orbDrag.moved += Math.abs(dx) + Math.abs(dy);
   if (orbDrag.moved < (phone() ? 8 : 4)) return;
+  if (phone()) localStorage.setItem('furniture-orb', '1');
   const sp = camSph(); sp.theta -= dx * (phone() ? 0.03 : 0.022); sp.phi -= dy * (phone() ? 0.025 : 0.018); setCam(sp);
 });
 orb.addEventListener('pointerup', e => {
@@ -1306,7 +1332,7 @@ new ResizeObserver(() => { resize(); renderer.render(scene, camera); }).observe(
 
 // 보기 설정 메뉴
 function setViewMenu(open) {
-  const m = $('#viewMenu'), b = $('#bView'); m.classList.toggle('off', !open); b.classList.toggle('on', open); syncNav(); if (!open || phone()) return;
+  const m = $('#viewMenu'), b = $('#bView'); m.classList.toggle('off', !open); b.classList.toggle('on', open); syncNav(); menuCover(); if (!open || phone()) return;
   const st = stage.getBoundingClientRect(), r = b.getBoundingClientRect();
   m.style.left = clampNum(r.left + r.width / 2 - st.left - m.offsetWidth / 2, 8, Math.max(8, st.width - m.offsetWidth - 8)) + 'px';
 }
@@ -1344,7 +1370,7 @@ const TOUR = [
 const TOUR_PHONE = [
   TOUR[0],
   { el: '#nav [data-go="add"]', emo: '🛋️', title: '놓고 싶은 가구를 고르세요', html: '<p>"가구 추가"를 누르고 목록에서 가구를 누르면 집 가운데에 놓여요.</p>' },
-  { ...TOUR[2], title: '가구를 한 번 누른 다음 끌어서 옮기세요' },
+  { ...TOUR[2], title: '가구를 누르고 화살표로 옮기세요', html: TOUR[2].html.replace('<p>', '<p>화살표를 한 번 누르면 한 칸(50cm)씩 움직이고, "벽까지"를 고르면 벽까지 한 번에 가요. 손가락으로 끌어서 옮기려면 설정에서 터치 잠금을 끄세요. ') },
   { el: '#remote', emo: '🧭', title: '집을 여러 방향에서 살펴보세요', html: TOUR[3].html.replace(/<p>.*<\/p>/, '<p>빈 곳을 한 손가락으로 끌면 보는 방향이 바뀌어요. 오른쪽 아래 지구본을 누르면 위에서 볼 수도 있어요. 두 손가락을 벌리면 가까이, 모으면 멀리 보여요.</p>') },
   { ...TOUR[4], el: '#nav [data-go="wall"]', html: TOUR[4].html.replace('"벽 지우기"를 누르고,', '"벽"에서 "벽 지우기"를 누르고,') },
   { ...TOUR[5], html: TOUR[5].html.replace('"링크 복사"를 누르고 메신저에 붙여넣으세요.', '"공유"를 누르고 보낼 사람을 고르세요.') },
@@ -1410,23 +1436,38 @@ function slideCover(v) { // 집이 창을 따라 부드럽게 비켜난다
   const step = () => { if (coverTo !== v) return; const t = Math.min(1, (performance.now() - t0) / 240); cover = from + (v - from) * (1 - (1 - t) ** 3); applyCover(); if (t < 1) requestAnimationFrame(step); };
   step();
 }
-function setWallMenu(open) { $('#wallMenu').classList.toggle('off', !open); syncPhone(); }
+function setWallMenu(open) { $('#wallMenu').classList.toggle('off', !open); syncPhone(); menuCover(); }
+function menuCover() { // 벽·보기 설정 시트가 열리면 집을 위로 비켜 준다
+  if (!phone() || sheet) return; const m = ['#wallMenu', '#viewMenu'].map($).find(n => !n.classList.contains('off'));
+  slideCover(!m ? 0 : lying() ? m.offsetWidth : m.offsetHeight); liftRemote();
+}
 function syncNav() {
   const wall = !$('#wallMenu').classList.contains('off') || $('#vEdit').classList.contains('on') || $('#vDraw').classList.contains('on'), view = !$('#viewMenu').classList.contains('off');
   for (const b of $('#nav').children) { const g = b.dataset.go; b.classList.toggle('on', g === 'wall' ? wall : g === 'view' ? view : !!sheet && curTab === g); }
 }
+let locked = localStorage.getItem('furniture-lock') !== '0', lockTold = false; // 터치 잠금: 켜 두면 손가락으로 끌어도 가구가 움직이지 않고 화살표로만 옮긴다
+function setLock(on) { locked = on; localStorage.setItem('furniture-lock', on ? '1' : '0'); $('#vLock').classList.toggle('on', on); $('#vLock').setAttribute('aria-pressed', String(on)); }
+setLock(locked);
+$('#vLock').onclick = () => { setLock(!locked); toast(locked ? '잠갔어요. 화살표로만 옮겨요' : '풀었어요. 가구를 누르고 끌어서 옮기세요'); };
+let gridTimer = 0; // 격자는 화살표를 누르는 동안과 잠시 뒤까지만 보여 준다
+function flashGrid() { clearTimeout(gridTimer); gridTimer = setTimeout(() => { gridTimer = 0; if (!drag) showGrid(); }, 1800); showGrid(selId); }
+let padStep = localStorage.getItem('furniture-step') || '500'; // 화살표 한 번에 움직이는 거리. wall이면 벽이나 옆 가구에 닿을 때까지 간다
+function setStep(v) { padStep = v; localStorage.setItem('furniture-step', v); for (const b of $('#scStep').querySelectorAll('button')) { b.classList.toggle('on', b.dataset.step === v); b.setAttribute('aria-pressed', String(b.dataset.step === v)); } }
+setStep(padStep); $('#scStep').onclick = e => { const b = e.target.closest('button'); if (b) setStep(b.dataset.step); };
 function liftRemote() { // 아래쪽에 카드가 뜨면 그 위로 올리고, 창이나 메뉴가 열려 좁으면 숨긴다
   const open = q => !$(q).classList.contains('off'), card = open('#selCard') ? $('#selCard') : open('#hud') ? $('#hud') : null;
-  $('#remote').classList.toggle('off', !!sheet || open('#wallMenu') || open('#viewMenu') || (!!card && open('#scPad') && open('#selCard') && !lying()));
-  $('#remote').style.setProperty('--lift', card && !lying() ? card.offsetHeight + 10 + 'px' : '0px');
+  const hide = !!sheet || open('#wallMenu') || open('#viewMenu'), up = card ? card.offsetHeight + 10 + 'px' : '0px';
+  $('#remote').classList.toggle('off', hide); $('#remote').style.setProperty('--lift', lying() ? '0px' : up);
 }
 function syncPhone() {
   const seeSun = !phone() || (!!sheet && curTab === 'home'); for (const o of [sunBall, sunGlow, sunRay]) o.visible = seeSun; // 휴대폰에서는 햇빛을 볼 때만 해를 띄운다
   if (!phone()) return; syncNav();
   const s = items[selId], show = !!s && !sheet && $('#wallMenu').classList.contains('off') && $('#viewMenu').classList.contains('off');
-  $('#selCard').classList.toggle('off', !show); liftRemote(); if (!show) return;
+  const probs = show ? (lastIssues.get(selId) || []).filter(i => i.level !== 'tip') : []; $('#scIssue').classList.toggle('off', !probs.length);
+  if (probs.length) $('#scWhy').textContent = probs[0].text.replace(/\.$/, '') + (probs.length > 1 ? ` 외 ${probs.length - 1}가지` : '');
+  $('#selCard').classList.toggle('off', !show); liftRemote(); if (!drag) { showGrid(show && gridTimer ? selId : null); if (!sheet) raiseFor(show ? s : null); } if (!show) return; // 화살표로 옮기는 동안에도 격자를 보여 준다
   $('#scName').textContent = s.name; $('#scSize').textContent = `${s.w}×${s.d}×${s.h}`;
-  $('#scWarn').classList.toggle('off', !(lastIssues.get(selId) || []).some(i => i.level !== 'tip'));
+
 }
 $('#nav').onclick = e => {
   const b = e.target.closest('button'); if (!b) return; const g = b.dataset.go;
@@ -1440,6 +1481,12 @@ $('#nav').onclick = e => {
 $('#wEdit').onclick = () => { setWallMenu(false); setMode('edit'); }; $('#wDraw').onclick = () => { setWallMenu(false); setMode('draw'); };
 document.addEventListener('pointerdown', e => { if (phone() && !e.target.closest('#wallMenu') && !e.target.closest('#nav')) { setWallMenu(false); } if (!e.target.closest('#remote')) openViews(false); }, true);
 $('#sheetClose').onclick = () => setSheet('');
+for (const [q, close] of [['#wallMenu', () => setWallMenu(false)], ['#viewMenu', () => { setViewMenu(false); syncPhone(); }]]) { // 머리를 아래로 끌거나 ✕를 누르면 닫힌다
+  const m = $(q), head = m.querySelector('.sheetTop'); let y0 = null, dy = 0; head.querySelector('button').onclick = close;
+  head.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; head.setPointerCapture(e.pointerId); m.classList.add('pull'); });
+  head.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); m.style.transform = `translateY(${dy}px)`; });
+  const end = () => { if (y0 === null) return; y0 = null; m.classList.remove('pull'); m.style.transform = ''; if (dy > 50) close(); }; head.addEventListener('pointerup', end); head.addEventListener('pointercancel', end);
+}
 { // 창 머리를 끌어 올리면 크게, 내리면 닫는다
   const head = $('#sheetHead'), R = $('#right'); let d = null;
   head.addEventListener('pointerdown', e => { if (e.target.closest('button') || lying()) return; d = { y: e.clientY, h: R.offsetHeight, t: performance.now(), now: R.offsetHeight }; head.setPointerCapture(e.pointerId); R.classList.add('pull'); });
@@ -1460,27 +1507,41 @@ if (window.visualViewport) visualViewport.addEventListener('resize', () => {
   else if (sheet) setSheet(sheet);
 });
 $('#selCard').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  const b = e.target.closest('button'); if (!b || b.dataset.mv || b.dataset.step) return; // 화살표는 아래 pointerdown에서 처리한다
   if (b.dataset.act) { act(b.dataset.act); return; }
-  if (b.dataset.mv) { // 화살표는 지금 보는 방향을 기준으로 움직인다
-    nudge(...screenStep(...b.dataset.mv.split(',').map(Number), 50)); return;
-  }
+  if (b.id === 'scFix') { fixItem(selId); return; }
   if (b.id === 'scClose') { selId = null; render(); }
-  else if (b.id === 'scMove') { b.classList.toggle('on', !$('#scPad').classList.toggle('off')); liftRemote(); }
   else { setTab('prop'); $('#paneProp').scrollTop = 0; setSheet('half'); }
 });
-$('#bAuto').onclick = autoArrange;
+$('#bAuto').onclick = () => autoArrange();
 $('#posMore').onclick = e => e.currentTarget.classList.toggle('on');
+{ // 격자 이동: 한 번 누르면 한 칸, 누르고 있으면 계속 간다. 한 번 누른 동안의 이동은 되돌리기 한 번으로 돌아온다
+  let timer = 0; const stop = () => { clearTimeout(timer); timer = 0; };
+  $('#scPad').addEventListener('pointerdown', e => {
+    const b = e.target.closest('[data-mv]'); if (!b) return; stop(); const [dx, dy] = screenStep(...b.dataset.mv.split(',').map(Number), 1);
+    flashGrid(); cellMove(dx, dy); const again = () => { flashGrid(); cellMove(dx, dy, true); timer = setTimeout(again, padStep === '500' ? 260 : 130); }; if (padStep !== 'wall') timer = setTimeout(again, 400);
+  });
+  for (const t of ['pointerup', 'pointercancel', 'pointerleave']) $('#scPad').addEventListener(t, stop); window.addEventListener('blur', stop);
+  $('#scPad').addEventListener('keydown', e => { const b = e.target.closest('[data-mv]'); if (b && (e.key === 'Enter' || e.key === ' ')) cellMove(...screenStep(...b.dataset.mv.split(',').map(Number), 1)); });
+}
+let orbHints = 0;
+function hintOrb() { // 지구본을 한 번 끌어 볼 때까지, 가끔 저절로 좌우로 돌아서 끌 수 있다는 것을 보여 준다
+  if (localStorage.getItem('furniture-orb') || orbHints >= 6) return; setTimeout(hintOrb, 9000);
+  if (!phone() || sheet || orbDrag || document.hidden) return; orbHints++; const t0 = performance.now();
+  const step = () => { const t = (performance.now() - t0) / 2200; orbSway = t < 1 && !orbDrag ? Math.sin(t * Math.PI * 2) * 1.1 : 0; drawOrb(); if (t < 1 && !orbDrag) requestAnimationFrame(step); };
+  step();
+}
+setTimeout(hintOrb, 1800);
 $('#status').onclick = () => { if (phone()) toast($('#status').textContent); };
 function fitDevice() { // 화면 크기가 바뀌어 휴대폰 ↔ PC 모양이 바뀔 때
   const on = phone(); document.documentElement.classList.toggle('phone', on);
   sheet = ''; cover = coverTo = 0; $('#right').classList.remove('open', 'kb'); setWallMenu(false); controls.screenSpacePanning = !on; controls.maxPolarAngle = on ? 1.25 : Math.PI / 2 - 0.05; // 휴대폰에서는 집이 납작하게 보이는 각도까지 눕히지 않는다
   if (!on) { $('#remote').classList.remove('off'); $('#selCard').classList.add('off'); }
-  if (!on) setDrag($('#camPan').classList.contains('on')); resize(); syncPhone();
+  if (!on) { showGrid(); setDrag($('#camPan').classList.contains('on')); } resize(); syncPhone(); drawOrb();
 }
 phoneMq.addEventListener('change', fitDevice);
 let wasLying = innerWidth > innerHeight;
-window.addEventListener('resize', () => { const now = innerWidth > innerHeight; if (phone() && now !== wasLying) { resize(); flyTo({ radius: homeView().radius }); liftRemote(); } wasLying = now; }); // 휴대폰을 돌리면 집 크기를 다시 맞춘다
+window.addEventListener('resize', () => { const now = innerWidth > innerHeight; if (phone() && now !== wasLying) { resize(); flyTo({ radius: homeView().radius }); syncPhone(); menuCover(); } wasLying = now; }); // 휴대폰을 돌리면 집 크기를 다시 맞춘다
 window.addEventListener('resize', () => { if (phone() && sheet && !$('#right').classList.contains('kb')) setSheet(sheet); });
 
 /* ───────── 가구 상태 ───────── */
@@ -2075,8 +2136,8 @@ function undo() { if (!undoStack.length) return; redoStack.push(JSON.stringify(i
 function redo() { if (!redoStack.length) return; undoStack.push(JSON.stringify(items)); restore(redoStack.pop()); syncHistoryButtons(); }
 $('#bUndo').onclick = undo; $('#bRedo').onclick = redo;
 
-function commit(fn) {
-  remember();
+function commit(fn, more) { // more: 앞 동작에 이어지는 변경이라 되돌리기 기록을 따로 남기지 않는다
+  if (!more) remember();
   fn(items);
   if (doc) doc.update(root => { if (!root.items) root.items = {}; fn(root.items); });
   else saveLocal();
@@ -2095,17 +2156,21 @@ function addItem(name, w, d, h, color, kind, e, url) {
   commit(m => { m[id] = { ...it }; });
 }
 
-// 끌 때 자리 맞추기: 벽이나 옆 가구에 가까우면 딱 붙이고, 아니면 바닥 격자에 맞춘다 (휴대폰 10cm, PC 5cm)
-function snap(it, skip = []) {
-  const cell = phone() ? 100 : 50, reach = phone() ? 110 : 70, q = ((it.r % 180) + 180) % 180, grid = v => Math.round(v / cell) * cell;
-  if (q !== 0 && q !== 90) { it.x = grid(it.x); it.y = grid(it.y); return; }
-  const hw = (q === 0 ? it.w : it.d) / 2, hh = (q === 0 ? it.d : it.w) / 2, solid = [];
+function solidsFor(it, skip) { // 가구가 붙을 수 있는 벽과 옆 가구의 네모
+  const solid = [];
   const add = (pts, grow) => {
     const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), b = { l: Math.min(...xs) - grow, r: Math.max(...xs) + grow, t: Math.min(...ys) - grow, b: Math.max(...ys) + grow };
     if (Math.abs(Math.hypot(pts[0][0] - pts[2][0], pts[0][1] - pts[2][1]) - Math.hypot(b.r - b.l - 2 * grow, b.b - b.t - 2 * grow)) < 1) solid.push(b); // 비스듬한 것은 뺀다
   };
   for (const w of wallBoxes) add(w, 20);
   for (const k in items) { const o = items[k]; if (o !== it && !skip.includes(k) && o.h > 60 && o.r % 90 === 0 && (o.e || 0) < (it.e || 0) + it.h && (it.e || 0) < (o.e || 0) + o.h) add(rectCorners(o.x, o.y, o.w / 2, o.d / 2, o.r * Math.PI / 180), 0); }
+  return solid;
+}
+// 끌 때 자리 맞추기: 벽이나 옆 가구에 가까우면 딱 붙이고, 아니면 바닥 격자에 맞춘다 (휴대폰 10cm, PC 5cm)
+function snap(it, skip = []) {
+  const cell = phone() ? 100 : 50, reach = phone() ? 110 : 70, q = ((it.r % 180) + 180) % 180, grid = v => Math.round(v / cell) * cell;
+  if (q !== 0 && q !== 90) { it.x = grid(it.x); it.y = grid(it.y); return; }
+  const hw = (q === 0 ? it.w : it.d) / 2, hh = (q === 0 ? it.d : it.w) / 2, solid = solidsFor(it, skip);
   const near = (v, half, lo, hi, other, oHalf, oLo, oHi) => {
     let best = null;
     for (const b of solid) {
@@ -2541,12 +2606,12 @@ function bedRecommend(room, it, free) { // free: 그 자리에 놓을 수 있는
 // 욕실 설비·신발장·냉장고처럼 자리가 정해진 것은 그대로 두고, 이미 괜찮은 가구도 움직이지 않는다
 const FREE_STAND = it => ['chair', 'rug', 'round', 'plant', 'lamp', 'fan', 'exten'].includes(it.kind) || (it.kind === 'table' && !/책상/.test(it.name));
 const boxOf = (x, y, w, d, r) => rectCorners(x, y, w / 2, d / 2, r * Math.PI / 180);
-function autoArrange() {
+function autoArrange(only) { // only를 주면 그 가구 하나만 고친다
   const next = {}, done = [], left = []; for (const k in items) next[k] = { ...items[k] };
   const flat = it => it.kind === 'rug' || it.h <= 50, riders = new Set(), moves = new Map();
   for (const k in items) for (const r of ridersOf(k)) riders.add(r);
   const fixed = k => /^fx-/.test(k) || ['toilet', 'sink', 'tub', 'shower', 'fridge'].includes(items[k].kind) || (!riders.has(k) && (items[k].e || 0) > 0);
-  const placed = Object.keys(items).filter(k => !riders.has(k) && fixed(k)).map(k => next[k]);
+  const placed = Object.keys(items).filter(k => !riders.has(k) && (only ? k !== only && !ridersOf(only).includes(k) : fixed(k))).map(k => next[k]);
   const counter = { ...COUNTER };
   const hits = it => !flat(it) && [...placed, counter].some(o => !flat(o) && (o.e || 0) < (it.e || 0) + it.h && (it.e || 0) < (o.e || 0) + o.h && overlap(footprint(it), footprint(o)));
   const free = it => { const fp = footprint(it); return areaName(it.x, it.y) !== '집 밖' && !wallBoxes.some(b => overlap(fp, b)) && (flat(it) || !DOOR_ZONES.some(z => overlap(fp, z.c))) && !hits(it); };
@@ -2573,7 +2638,7 @@ function autoArrange() {
     for (let d = 100; d <= 4000; d += 100) for (let a = 0; a < 16; a++) { const c = { ...it, x: Math.round((it.x + Math.cos(a * Math.PI / 8) * d) / 50) * 50, y: Math.round((it.y + Math.sin(a * Math.PI / 8) * d) / 50) * 50 }; if (free(c)) return c; }
     return null;
   };
-  const order = Object.keys(items).filter(k => !riders.has(k) && !fixed(k)), size = k => items[k].w * items[k].d;
+  const order = only ? [only] : Object.keys(items).filter(k => !riders.has(k) && !fixed(k)), size = k => items[k].w * items[k].d;
   const rank = k => items[k].kind === 'bed' ? 0 : items[k].kind === 'sofa' ? 1 : /TV|거실장/.test(items[k].name) ? 2 : items[k].h > 1000 && !FREE_STAND(items[k]) ? 3 : !FREE_STAND(items[k]) ? 4 : items[k].kind === 'chair' ? 6 : items[k].kind === 'rug' ? 7 : 5;
   order.sort((a, b) => rank(a) - rank(b) || size(b) - size(a));
   for (const k of order) {
@@ -2581,7 +2646,7 @@ function autoArrange() {
     if (it.kind === 'bed') {
       const at = BEDROOMS.find(r => it.x > r.x && it.x < r.x + r.w && it.y > r.y && it.y < r.y + r.h), empty = r => !placed.some(o => o.kind === 'bed' && o.x > r.x && o.x < r.x + r.w && o.y > r.y && o.y < r.y + r.h);
       const rooms = at ? [at] : BEDROOMS.filter(empty).sort((p, q) => Math.hypot(p.x + p.w / 2 - it.x, p.y + p.h / 2 - it.y) - Math.hypot(q.x + q.w / 2 - it.x, q.y + q.h / 2 - it.y));
-      for (const r of rooms) { const rec = bedRecommend(r, it, free); if (rec) { to = at && free(it) && bedEval(at, it).score + 0.9 >= rec.score ? it : rec; break; } }
+      for (const r of rooms) { const rec = bedRecommend(r, it, free); if (rec) { to = at && free(it) && bedEval(at, it).score + (only ? 0 : 0.9) >= rec.score ? it : rec; break; } }
       to ||= nearest(it);
     } else if (FREE_STAND(it)) {
       const desk = it.kind === 'chair' && [...moves.keys()].filter(m => items[m].kind === 'table' || items[m].kind === 'round' || items[m].kind === 'vanity').find(m => Math.hypot(items[m].x - from.x, items[m].y - from.y) < Math.max(items[m].w, items[m].d) / 2 + 600);
@@ -2604,10 +2669,16 @@ function autoArrange() {
     }
     if (to) settleAt(k, { x: to.x, y: to.y, r: to.r }); else { Object.assign(it, from); placed.push(it); left.push(k); }
   }
+  if (only) { // 고친 뒤에 문제가 정말 줄어들 때만 옮긴다
+    const weigh = l => l.reduce((n, i) => n + (i.level === 'error' ? 10 : i.level === 'warn' ? 1 : 0), 0), was = weigh(issuesFor(items[only])), now = weigh(issuesFor(next[only]));
+    if (!done.length || now >= was) { toast('이 방에는 더 나은 빈자리가 없어요. 가구를 줄이거나 다른 방으로 옮겨 보세요'); return; }
+    done.rest = now;
+  }
   if (!done.length) { toast(left.length ? '놓을 자리가 부족해요. 가구를 줄이거나 다른 방으로 옮겨 보세요' : '이미 가이드에 잘 맞아요'); return; }
   const at = {}; // 위에 올려 둔 물건도 함께 옮긴다
   for (const [k, to] of moves) { at[k] = to; const a = (to.r - items[k].r) * Math.PI / 180; for (const r of ridersOf(k)) { const o = items[r], dx = o.x - items[k].x, dy = o.y - items[k].y; at[r] = { x: Math.round(to.x + dx * Math.cos(a) - dy * Math.sin(a)), y: Math.round(to.y + dx * Math.sin(a) + dy * Math.cos(a)), r: ((o.r + to.r - items[k].r) % 360 + 360) % 360 }; } }
   commit(m => { for (const k in at) if (m[k]) { m[k].x = at[k].x; m[k].y = at[k].y; m[k].r = at[k].r; } });
+  if (only) { toast(done.rest ? `더 나은 자리로 옮겼어요. 주의할 점이 조금 남아 있어요. ${undoHint()}` : `고쳤어요. ${undoHint()}`); return; }
   toast(`가구 ${done.length}개를 옮겼어요${left.length ? ` · ${left.length}개는 자리가 없어요` : ''}. ${undoHint()}`);
 }
 // 가구 하나의 문제 목록. level: error(빨강) · warn(주황)
@@ -2631,7 +2702,7 @@ function focusItem(id) {
   controls.target.set(it.x, 0, it.y); camera.position.copy(controls.target).add(off); controls.update();
   selId = id; render();
 }
-const undoHint = () => phone() ? '위쪽 ↶로 되돌려요' : '⌘Z로 되돌릴 수 있어요';
+const undoHint = () => phone() ? '되돌리기를 누르면 취소돼요' : '⌘Z로 되돌릴 수 있어요';
 // 콜아웃: 오류(벽에 걸침·문 막음)는 빨강, 주의(풍수)는 주황으로 나눠 무엇이 문제이고 어떻게 고치는지 보여 준다
 const CALL_ICON = {
   error: '<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor" stroke="none"/><path d="M8 4.500v4M8 11.300v.100" stroke="#fff" stroke-width="1.800"/></svg>',
@@ -2646,16 +2717,14 @@ function callout(level, lines) { // lines: [문제, 해결 방법]
   }
   box.appendChild(body); return box;
 }
+function fixItem(id) { if (!items[id]) return; selId = id; render(); autoArrange(id); }
 function issueCard(id) {
   const list = lastIssues.get(id) || [], card = document.createElement('div'); card.className = 'check';
   for (const is of list) if (is.level === 'error') card.appendChild(callout('error', [[is.text, is.action]]));
   const warns = list.filter(i => i.level === 'warn').map(i => [i.text, i.action]), tip = list.find(i => i.level === 'tip');
   if (warns.length) card.appendChild(callout('warn', tip ? [...warns, ['', tip.action]] : warns));
-  if (tip) {
-    const row = document.createElement('div'), b = document.createElement('button'); row.className = 'btns'; b.className = 'primary'; b.textContent = '추천 위치로 옮기기';
-    b.onclick = () => { commit(m => { if (m[id]) { m[id].x = tip.rec.x; m[id].y = tip.rec.y; m[id].r = tip.rec.r; } }); toast('추천 위치로 옮겼어요. ' + undoHint()); };
-    row.appendChild(b); card.appendChild(row);
-  }
+  const row = document.createElement('div'), b = document.createElement('button'); row.className = 'btns'; b.className = 'primary'; b.textContent = '수정하기'; b.title = '맞는 자리로 바로 옮기기';
+  b.onclick = () => fixItem(id); row.appendChild(b); card.appendChild(row);
   return card;
 }
 // 점검 목록의 한 줄: 아이콘 · 가구 이름과 방 · 무엇이 문제인지. 누르면 해결 방법이 펼쳐진다
@@ -2667,9 +2736,9 @@ function issueRow(id) {
   const sum = document.createElement('summary'), nm = document.createElement('b'), why = document.createElement('p');
   sum.innerHTML = CALL_ICON[bad ? 'error' : 'warn']; nm.textContent = it.name; sum.title = `${it.name} · ${areaName(it.x, it.y)}`;
   why.textContent = list[0].text.replace(/\.$/, '') + (list.length > 1 ? ` 외 ${list.length - 1}가지` : '');
-  sum.append(nm, why); row.appendChild(sum);
-  const body = issueCard(id); let btns = body.querySelector('.btns');
-  if (!btns) { btns = document.createElement('div'); btns.className = 'btns'; body.appendChild(btns); }
+  const fix = document.createElement('button'); fix.className = 'fix'; fix.textContent = '수정하기'; fix.title = '맞는 자리로 바로 옮기기'; fix.onclick = e => { e.preventDefault(); e.stopPropagation(); fixItem(id); };
+  sum.append(nm, why, fix); row.appendChild(sum);
+  const body = issueCard(id), btns = body.querySelector('.btns'); btns.textContent = ''; // 수정하기는 줄에 이미 있다
   const see = document.createElement('button'); see.textContent = '가구 보기'; see.onclick = () => { focusItem(id); setSheet(''); }; btns.prepend(see);
   row.appendChild(body); return row;
 }
@@ -2786,7 +2855,7 @@ canvasEl.addEventListener('pointerdown', e => {
   downAt = { x: e.clientX, y: e.clientY };
   if (e.button !== 0 || wallEdit || drawMode) return;
   const id = pickItem(e); if (!id) return;
-  if (touch && id !== selId) { tapId = id; return; } // 손가락으로는 먼저 눌러 고른 가구만 끌린다. 집을 돌리다 가구가 따라오지 않게
+  if (touch && (id !== selId || (phone() && locked))) { tapId = id; return; } // 손가락으로는 먼저 눌러 고른 가구만 끌린다. 집을 돌리다 가구가 따라오지 않게
   const it = items[id], p = groundPoint(e);
   if (!it || !p) return;
   selId = id; drag = { id, dx: p.x - it.x, dy: p.z - it.y, riders: ridersOf(id) };
@@ -2800,6 +2869,7 @@ canvasEl.addEventListener('pointermove', e => {
   if (fingers.has(e.pointerId)) fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
   if (pinch) { if (fingers.size === 2) { const sp = camSph(); sp.radius = pinch.r * pinch.d / Math.max(20, spread()); setCam(sp); } return; }
   if (!drag) {
+    if (phone() && locked && !lockTold && tapId && tapId === selId && downAt && Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 16) { lockTold = true; toast('잠겨 있어요. 끌어서 옮기려면 설정에서 터치 잠금을 끄세요'); }
     if (drawMode && drawStart) { // 벽 세우기 미리보기
       const g = groundPoint(e); if (!g) return;
       const p = snapPoint(g);
@@ -2907,7 +2977,7 @@ for (const [title, list, note, chip] of CATALOG) {
     const b = document.createElement('button');
     b.innerHTML = `<img alt=""><b>${name}</b><small>${w}×${d}</small>`;
     b.dataset.name = name; b.title = `${name} · ${w}×${d}×${h}mm`;
-    b.onclick = () => { addItem(name, w, d, h, color, kind, e, uid && PROMOS[chip].link + uid); toast(phone() ? '놓았어요. 끌어서 옮기세요' : `화면 가운데에 놓았어요: ${name}`); setSheet(''); };
+    b.onclick = () => { addItem(name, w, d, h, color, kind, e, uid && PROMOS[chip].link + uid); toast(phone() ? (locked ? '놓았어요. 화살표로 옮기세요' : '놓았어요. 끌어서 옮기세요') : `화면 가운데에 놓았어요: ${name}`); setSheet(''); };
     grid.appendChild(b);
     thumbQueue.push([b.firstChild, { name: '', w, d, h, color, kind }]);
   }
@@ -3043,7 +3113,21 @@ function screenStep(r, u, step) {
   const t = camSph().theta, diag = Math.abs(t - quarterSide(t)) < Math.PI / 8, q = diag ? quarterSide(t) - Math.PI / 4 : Math.round(t / (Math.PI / 2)) * Math.PI / 2;
   const c = Math.round(Math.cos(q)), n = Math.round(Math.sin(q)); return [(r * c - u * n) * step, (-r * n - u * c) * step];
 }
-function nudge(dx, dy) { if (!items[selId]) return; const ids = [selId, ...ridersOf(selId)]; commit(m => { for (const o of ids) if (m[o]) { m[o].x += dx; m[o].y += dy; } }); }
+function cellMove(sx, sy, more) { // 화살표 이동. 중간에 벽이나 옆 가구에 닿으면 거기서 한 번 멈추고, 떼었다가 다시 누르면 넘어간다
+  const it = items[selId]; if (!it) return; const q = ((it.r % 180) + 180) % 180, ortho = q === 0 || q === 90, ids = ridersOf(selId), wall = padStep === 'wall', cell = wall ? 100 : +padStep;
+  if (wall && !ortho) { if (!more) toast('비스듬히 놓인 가구예요. 90°로 맞춘 뒤 붙여 보세요'); return; }
+  const hw = ortho ? (q === 0 ? it.w : it.d) / 2 : 0, hh = ortho ? (q === 0 ? it.d : it.w) / 2 : 0, solid = ortho ? solidsFor(it, ids) : [];
+  const go = (v, half, s, lo, hi, o, oh, olo, ohi) => {
+    const a = v - half; let to = wall ? s * 1e9 : (s > 0 ? (Math.floor(a / cell + 1e-6) + 1) * cell : (Math.ceil(a / cell - 1e-6) - 1) * cell) + half, stuck = false;
+    for (const b of solid) { if (o + oh <= b[olo] + 30 || o - oh >= b[ohi] - 30) continue; const c = s > 0 ? b[lo] - half : b[hi] + half; if (Math.abs(c - v) <= 1) stuck = true; else if (s > 0 ? c > v && c < to : c < v && c > to) to = c; }
+    if (stuck && (wall || more)) { if (!more) toast('이미 붙어 있어요'); return 0; }
+    if (Math.abs(to) > 1e8) { toast('이 방향에는 붙일 벽이 없어요'); return 0; }
+    return to - v;
+  };
+  const dx = sx ? go(it.x, hw, sx, 'l', 'r', it.y, hh, 't', 'b') : 0, dy = sy ? go(it.y, hh, sy, 't', 'b', it.x, hw, 'l', 'r') : 0;
+  if (dx || dy) nudge(dx, dy, more);
+}
+function nudge(dx, dy, more) { if (!items[selId]) return; const ids = [selId, ...ridersOf(selId)]; commit(m => { for (const o of ids) if (m[o]) { m[o].x += dx; m[o].y += dy; } }, more); }
 let clip = null, pasteN = 0;
 function copySel() { const s = items[selId]; if (!s) return; clip = { ...s }; pasteN = 0; toast(`${s.name} 복사됨`); }
 function paste() {
