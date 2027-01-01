@@ -166,6 +166,7 @@
   #sunCard.docked .now { margin: 10px 0 4px; } #sunCard.docked .now b { font-size: 14px; font-weight: 600; letter-spacing: 0; }
   #sunCard.docked p { border: 0; padding: 0; margin-top: 14px; } #sunCard p { color: #5c6573; }
   #feng .sec { border: 0; padding-bottom: 6px; }
+  #feng #bAuto { background: var(--accent-soft); color: #0b6fc2; font-weight: 600; }
   #feng.docked { position: static; width: auto; padding: 18px 0 0; } #feng.docked .ttl { height: 30px; padding-bottom: 0; } #feng.docked .ttl u { display: none; }
   #feng.docked #paneTips { max-height: none; overflow: visible; border: 0; border-radius: 0; }
   /* 풍수지리: 접으면 이름과 고칠 개수만 남는다 */
@@ -431,6 +432,7 @@
     #nav button { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; } #nav svg { width: 18px; height: 18px; } #nav em { left: auto; right: 8px; top: 3px; }
     .phone #viewMenu, .phone #wallMenu { left: auto !important; width: min(380px, 52vw); border-radius: 18px 0 0 0; } .phone #selCard, .phone #hud { right: auto; width: min(420px, calc(100% - 20px)); margin: 0; } #selCard .ctl button { height: 40px; } #selCard #scStep button { height: 34px; } #selCard .acts button { height: 38px; }
   }
+  #top #share, #top #share:hover { background: var(--accent-soft); color: #0b6fc2; } #top #share:active { background: #d3ebff; }
 </style>
 <script type="importmap">
 { "imports": {
@@ -514,7 +516,7 @@
     <div class="sec">
       <h2>내 배치 점검 <small id="tipCount"></small></h2>
       <div id="tipChecks"></div>
-      <div class="btns"><button id="bAuto" class="primary" title="가구를 방마다 벽·문·창문·동선에 맞는 자리로 옮겨요">가이드에 맞게 한 번에 정리</button></div>
+      <div class="btns"><button id="bAuto" title="가구를 방마다 벽·문·창문·동선에 맞는 자리로 옮겨요">가이드에 맞게 한 번에 정리</button></div>
     </div>
     <div class="sec tips bare">
       <h2>풍수지리 팁</h2>
