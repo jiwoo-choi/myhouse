@@ -356,13 +356,13 @@
   #sheetHead button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: #5c6573; } #sheetHead svg { width: 20px; height: 20px; }
   .phone .pane { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-bottom: 16px; }
   /* 화면 위 단추 */
-  .phone #remote { top: auto; left: auto; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + var(--lift, 0px)); width: auto; display: flex; flex-direction: row-reverse; align-items: center; padding: 3px; border-radius: 30px; box-shadow: 0 1px 6px rgba(23,32,51,.12); transition: bottom .2s, transform .1s; } .phone #remote:not(.open):active { transform: scale(.95); background: var(--field); }
+  .phone #remote { top: auto; left: auto; right: max(10px, env(safe-area-inset-right)); bottom: calc(10px + var(--lift, 0px)); width: auto; display: flex; flex-direction: row-reverse; align-items: center; padding: 3px; border-radius: 30px; box-shadow: 0 1px 6px rgba(23,32,51,.12); transition: bottom .2s, transform .1s; } 
   .phone #remote > :not(.views):not(#orb):not(#orbMore):not(#orbZoom), .phone #remote .views + .views { display: none; }
-  /* 오른쪽부터: 지구본 · 확대/축소 · (펼치면) 시점 버튼들 · 펼치기 */
+  /* 오른쪽부터: 지구본 · (펼치면) 시점 버튼들 · 펼치기 */
   .phone #orbMore { order: 6; display: grid; place-items: center; width: 34px; height: 50px; padding: 0; color: #5c6573; } #orbMore svg { width: 16px; height: 16px; stroke-width: 1.8; transition: transform .2s; } .phone #remote.open #orbMore svg { transform: rotate(180deg); }
-  .phone #orbZoom { order: 3; display: flex; margin-right: 4px; } #orbZoom button { display: grid; place-items: center; width: 40px; height: 50px; padding: 0; border-radius: 12px; color: var(--ink); } #orbZoom button:active { background: var(--field); } #orbZoom svg { width: 18px; height: 18px; stroke-width: 1.6; }
+  /* 확대·축소는 지도 앱처럼 지구본 위에 따로 */
+  .phone #orbZoom { position: absolute; right: 6px; bottom: calc(100% + 8px); display: flex; flex-direction: column-reverse; width: 44px; border-radius: 22px; background: #fff; box-shadow: 0 1px 6px rgba(23,32,51,.12); overflow: hidden; } #orbZoom button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; color: var(--ink); } #orbZoom button:active { background: var(--field); } #orbZoom svg { width: 18px; height: 18px; stroke-width: 1.6; }
   .phone #remote .views { order: 5; } .phone #vLock { display: flex; }
-  @media (max-width: 339px) { .phone #remote.open #orbZoom { display: none; } }
   .phone #orb { order: 2; width: 50px; height: 50px; margin: 0; border-radius: 50%; }
   .phone #remote .views { display: none; gap: 0; margin: 0; padding: 0; } .phone #remote.open .views:not(.views + .views) { display: flex; }
   /* 터치 잠금 */
