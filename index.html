@@ -679,7 +679,7 @@
 
   <div id="pick" class="off">
     <img id="pkImg" alt=""><div><b id="pkName"></b><small id="pkSize"></small><a id="pkLink" target="_blank" rel="noopener">상품 보기 ↗</a></div>
-    <button id="pkAdd">집에 놓기</button>
+    <button id="pkAdd">집에 추가하기</button>
   </div>
   <div id="paneAdd" class="pane">
     <div id="promoHead" class="off">
@@ -3007,7 +3007,7 @@ for (const [title, list, note, chip] of CATALOG) {
     const b = document.createElement('button');
     b.innerHTML = `<img alt=""><b>${name}</b><small>${w}×${d}</small>`;
     b.dataset.name = name; b.title = `${name} · ${w}×${d}×${h}mm`;
-    const link = uid && PROMOS[chip].link + uid, put = () => { addItem(name, w, d, h, color, kind, e, link); toast(phone() ? (locked ? '놓았어요. 화살표로 옮기세요' : '놓았어요. 끌어서 옮기세요') : `화면 가운데에 놓았어요: ${name}`); setSheet(''); };
+    const link = uid && PROMOS[chip].link + uid, put = () => { addItem(name, w, d, h, color, kind, e, link); toast(phone() ? (locked ? '추가했어요. 화살표로 옮기세요' : '추가했어요. 끌어서 옮기세요') : `화면 가운데에 놓았어요: ${name}`); setSheet(''); };
     b.onclick = () => phone() ? openPick(b, { name, w, d, h, link, put }) : put(); // 휴대폰은 잘못 누르기 쉬워 한 번 더 확인한다
     grid.appendChild(b);
     thumbQueue.push([b.firstChild, { name: '', w, d, h, color, kind }]);
